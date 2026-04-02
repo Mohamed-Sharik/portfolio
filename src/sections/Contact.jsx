@@ -1,0 +1,183 @@
+import { useState, useRef } from 'react'
+import emailjs from '@emailjs/browser'
+import { motion } from 'framer-motion'
+import SectionWrapper from '../components/SectionWrapper'
+import SectionTitle from '../components/SectionTitle'
+import { FiMail, FiPhone, FiLinkedin, FiSend, FiCheckCircle, FiAlertCircle } from 'react-icons/fi'
+
+const EMAILJS_SERVICE_ID = 'service_u1g4l0e'
+const EMAILJS_TEMPLATE_ID = 'template_mry7ttv'
+const EMAILJS_PUBLIC_KEY = 'UBEnjCK9yGIiptiNq'
+
+const contactInfo = [
+  {
+    icon: FiMail,
+    label: 'Email',
+    value: 'mohamedsharik10@gmail.com →',
+    href: 'mailto:mohamedsharik10@gmail.com',
+  },
+  {
+    icon: FiPhone,
+    label: 'Phone',
+    value: '+91 97860 68404',
+    href: 'tel:+919786068404',
+  },
+  {
+    icon: FiLinkedin,
+    label: 'LinkedIn',
+    value: 'Mohamed Sharik →',
+    href: 'https://www.linkedin.com/in/mohamed-sharik',
+  },
+]
+
+export default function Contact() {
+  const formRef = useRef()
+  const [status, setStatus] = useState('idle') // idle | loading | success | error
+  const [form, setForm] = useState({ name: '', email: '', message: '' })
+
+  const handleChange = e => setForm(f => ({ ...f, [e.target.name]: e.target.value }))
+
+  const handleSubmit = async e => {
+    e.preventDefault()
+    setStatus('loading')
+    try {
+      await emailjs.sendForm(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        formRef.current,
+        EMAILJS_PUBLIC_KEY
+      )
+      setStatus('success')
+      setForm({ name: '', email: '', message: '' })
+    } catch {
+      setStatus('error')
+    }
+  }
+
+  return (
+    <section id="contact" className="section-padding bg-gray-50 dark:bg-gray-900/50">
+      <div className="container-max">
+        <SectionWrapper>
+          <SectionTitle
+            label="Contact"
+            title="Let's Work Together"
+            subtitle="Open to full-time roles, freelance projects, and interesting collaborations."
+          />
+
+          <div className="grid lg:grid-cols-2 gap-10 max-w-5xl mx-auto">
+            {/* Contact info */}
+            <div className="space-y-6">
+              <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
+                Whether you have a role in mind, a project to discuss, or just want to connect —
+                my inbox is always open. I'll get back to you within 24 hours.
+              </p>
+
+              <div className="space-y-4">
+                {contactInfo.map(({ icon: Icon, label, value, href }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target={href.startsWith('http') ? '_blank' : undefined}
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-4 p-4 rounded-xl bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 hover:border-indigo-300 dark:hover:border-indigo-600 hover:shadow-md transition-all duration-200 group"
+                  >
+                    <div className="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-900/50 flex items-center justify-center flex-shrink-0 group-hover:bg-indigo-600 transition-colors duration-200">
+                      <Icon size={18} className="text-indigo-600 dark:text-indigo-400 group-hover:text-white transition-colors duration-200" />
+                    </div>
+                    <div>
+                      <p className="text-xs text-gray-400 dark:text-gray-500">{label}</p>
+                      <p className="text-sm font-medium text-gray-800 dark:text-gray-200">{value}</p>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            {/* Contact form */}
+            <motion.form
+              ref={formRef}
+              onSubmit={handleSubmit}
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.55, ease: 'easeOut' }}
+              className="space-y-4 p-6 rounded-2xl bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700"
+            >
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1.5">Name</label>
+                  <input
+                    type="text"
+                    name="name"
+                    value={form.name}
+                    onChange={handleChange}
+                    required
+                    placeholder="Your name"
+                    className="w-full px-4 py-2.5 rounded-xl text-sm bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-600 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1.5">Email</label>
+                  <input
+                    type="email"
+                    name="email"
+                    value={form.email}
+                    onChange={handleChange}
+                    required
+                    placeholder="your@email.com"
+                    className="w-full px-4 py-2.5 rounded-xl text-sm bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-600 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1.5">Message</label>
+                <textarea
+                  name="message"
+                  value={form.message}
+                  onChange={handleChange}
+                  required
+                  rows={5}
+                  placeholder="Tell me about the opportunity or project..."
+                  className="w-full px-4 py-2.5 rounded-xl text-sm bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-600 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all resize-none"
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={status === 'loading'}
+                className="w-full flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold text-sm transition-all duration-200 shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:-translate-y-0.5"
+              >
+                {status === 'loading' ? (
+                  <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                ) : (
+                  <FiSend size={15} />
+                )}
+                {status === 'loading' ? 'Sending...' : 'Send Message'}
+              </button>
+
+              {status === 'success' && (
+                <motion.p
+                  initial={{ opacity: 0, y: 5 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="flex items-center gap-2 text-sm text-emerald-600 dark:text-emerald-400 font-medium"
+                >
+                  <FiCheckCircle size={15} /> Message sent! I'll get back to you soon.
+                </motion.p>
+              )}
+              {status === 'error' && (
+                <motion.p
+                  initial={{ opacity: 0, y: 5 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="flex items-center gap-2 text-sm text-red-500 font-medium"
+                >
+                  <FiAlertCircle size={15} /> Something went wrong. Please try emailing directly.
+                </motion.p>
+              )}
+            </motion.form>
+          </div>
+        </SectionWrapper>
+      </div>
+    </section>
+  )
+}

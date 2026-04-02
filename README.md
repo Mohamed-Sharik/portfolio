@@ -1,0 +1,87 @@
+# Mohamed Sharik A — Portfolio
+
+Personal portfolio built with React (Vite), Tailwind CSS, and Framer Motion.
+
+---
+
+## Folder Structure
+
+```
+src/
+├── components/       # Reusable UI components (Navbar, Footer, SectionWrapper, SectionTitle)
+├── sections/         # Page sections (Hero, About, Skills, Projects, Experience, Contact)
+├── hooks/            # Custom hooks (useTheme, useActiveSection)
+├── assets/           # Static assets
+├── App.jsx
+├── main.jsx
+└── index.css
+```
+
+---
+
+## Run Locally
+
+```bash
+# 1. Install dependencies
+npm install
+
+# 2. Start dev server
+npm run dev
+
+# 3. Open in browser
+http://localhost:5173
+```
+
+---
+
+## EmailJS Setup (Contact Form)
+
+1. Create a free account at https://www.emailjs.com
+2. Add an **Email Service** (Gmail, Outlook, etc.)
+3. Create an **Email Template** with variables: `{{name}}`, `{{email}}`, `{{message}}`
+4. Copy your **Service ID**, **Template ID**, and **Public Key**
+5. Open `src/sections/Contact.jsx` and replace:
+
+```js
+const EMAILJS_SERVICE_ID  = 'YOUR_SERVICE_ID'
+const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID'
+const EMAILJS_PUBLIC_KEY  = 'YOUR_PUBLIC_KEY'
+```
+
+---
+
+## Deploy on Vercel
+
+### Option 1 — Vercel CLI
+
+```bash
+npm install -g vercel
+vercel
+```
+
+Follow the prompts. Vercel auto-detects Vite.
+
+### Option 2 — Vercel Dashboard
+
+1. Push the project to a GitHub repository
+2. Go to https://vercel.com/new
+3. Import the repository
+4. Framework preset: **Vite**
+5. Build command: `npm run build`
+6. Output directory: `dist`
+7. Click **Deploy**
+
+The `vercel.json` file already handles SPA routing.
+
+---
+
+## Customization
+
+| What                  | Where                                      |
+|-----------------------|--------------------------------------------|
+| Personal info / links | `src/sections/Hero.jsx`, `Contact.jsx`     |
+| About text            | `src/sections/About.jsx`                   |
+| Skills list           | `src/sections/Skills.jsx`                  |
+| Project case studies  | `src/sections/Projects.jsx`                |
+| Work experience       | `src/sections/Experience.jsx`              |
+| Theme colors          | `tailwind.config.js`                       |

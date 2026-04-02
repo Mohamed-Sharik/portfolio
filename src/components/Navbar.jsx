@@ -1,0 +1,111 @@
+import { useState, useEffect } from 'react'
+import { Link } from 'react-scroll'
+import { motion, AnimatePresence } from 'framer-motion'
+import { HiSun, HiMoon, HiMenu, HiX } from 'react-icons/hi'
+import { useActiveSection } from '../hooks/useActiveSection'
+
+const NAV_LINKS = ['about', 'skills', 'projects', 'experience', 'contact']
+
+export default function Navbar({ dark, toggleTheme }) {
+  const [scrolled, setScrolled] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const active = useActiveSection(['hero', ...NAV_LINKS])
+
+  useEffect(() => {
+    const handler = () => setScrolled(window.scrollY > 20)
+    window.addEventListener('scroll', handler)
+    return () => window.removeEventListener('scroll', handler)
+  }, [])
+
+  return (
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? 'bg-white/90 dark:bg-gray-950/90 backdrop-blur-md shadow-sm'
+          : 'bg-transparent'
+      }`}
+    >
+      <nav className="container-max flex items-center justify-between h-16 px-4 sm:px-6 lg:px-8">
+        <Link
+          to="hero"
+          smooth
+          duration={500}
+          className="text-lg font-bold gradient-text cursor-pointer select-none"
+        >
+          MS<span className="text-gray-900 dark:text-white">.</span>
+        </Link>
+
+        {/* Desktop links */}
+        <ul className="hidden md:flex items-center gap-7">
+          {NAV_LINKS.map(id => (
+            <li key={id}>
+              <Link
+                to={id}
+                smooth
+                duration={500}
+                offset={-64}
+                className={`text-sm font-medium capitalize cursor-pointer transition-colors duration-200 hover:text-indigo-500 ${
+                  active === id
+                    ? 'text-indigo-500'
+                    : 'text-gray-600 dark:text-gray-300'
+                }`}
+              >
+                {id}
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex items-center gap-3">
+          <button
+            onClick={toggleTheme}
+            aria-label="Toggle theme"
+            className="p-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+          >
+            {dark ? <HiSun size={20} /> : <HiMoon size={20} />}
+          </button>
+          <button
+            className="md:hidden p-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+            onClick={() => setMenuOpen(o => !o)}
+            aria-label="Toggle menu"
+          >
+            {menuOpen ? <HiX size={22} /> : <HiMenu size={22} />}
+          </button>
+        </div>
+      </nav>
+
+      {/* Mobile menu */}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            className="md:hidden bg-white dark:bg-gray-950 border-t border-gray-100 dark:border-gray-800"
+          >
+            <ul className="flex flex-col py-3">
+              {NAV_LINKS.map(id => (
+                <li key={id}>
+                  <Link
+                    to={id}
+                    smooth
+                    duration={500}
+                    offset={-64}
+                    onClick={() => setMenuOpen(false)}
+                    className={`block px-6 py-3 text-sm font-medium capitalize cursor-pointer transition-colors hover:text-indigo-500 ${
+                      active === id
+                        ? 'text-indigo-500'
+                        : 'text-gray-600 dark:text-gray-300'
+                    }`}
+                  >
+                    {id}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
+  )
+}
