@@ -4,12 +4,19 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { HiSun, HiMoon, HiMenu, HiX } from 'react-icons/hi'
 import { useActiveSection } from '../hooks/useActiveSection'
 
-const NAV_LINKS = ['about', 'skills', 'projects', 'experience', 'contact']
+const NAV_LINKS = [
+  { id: 'projects', label: 'projects' },
+  { id: 'experience', label: 'experience' },
+  { id: 'skills', label: 'skills' },
+  { id: 'about', label: 'about' },
+  { id: 'contact', label: 'contact' },
+]
 
 export default function Navbar({ dark, toggleTheme }) {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
-  const active = useActiveSection(['hero', ...NAV_LINKS])
+  const active = useActiveSection(['hero', ...NAV_LINKS.map(n => n.id)])
+
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 20)
@@ -32,12 +39,12 @@ export default function Navbar({ dark, toggleTheme }) {
           duration={500}
           className="text-lg font-bold gradient-text cursor-pointer select-none"
         >
-          MS<span className="text-gray-900 dark:text-white">.</span>
+          <span className="gradient-text">&lt;MS</span><span className="text-gray-900 dark:text-white">/&gt;</span>
         </Link>
 
         {/* Desktop links */}
         <ul className="hidden md:flex items-center gap-7">
-          {NAV_LINKS.map(id => (
+          {NAV_LINKS.map(({ id, label }) => (
             <li key={id}>
               <Link
                 to={id}
@@ -50,7 +57,7 @@ export default function Navbar({ dark, toggleTheme }) {
                     : 'text-gray-600 dark:text-gray-300'
                 }`}
               >
-                {id}
+                {label}
               </Link>
             </li>
           ))}
@@ -84,7 +91,7 @@ export default function Navbar({ dark, toggleTheme }) {
             className="md:hidden bg-white dark:bg-gray-950 border-t border-gray-100 dark:border-gray-800"
           >
             <ul className="flex flex-col py-3">
-              {NAV_LINKS.map(id => (
+              {NAV_LINKS.map(({ id, label }) => (
                 <li key={id}>
                   <Link
                     to={id}
@@ -98,7 +105,7 @@ export default function Navbar({ dark, toggleTheme }) {
                         : 'text-gray-600 dark:text-gray-300'
                     }`}
                   >
-                    {id}
+                    {label}
                   </Link>
                 </li>
               ))}

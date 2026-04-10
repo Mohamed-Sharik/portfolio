@@ -9,6 +9,9 @@ const EMAILJS_SERVICE_ID = 'service_u1g4l0e'
 const EMAILJS_TEMPLATE_ID = 'template_mry7ttv'
 const EMAILJS_PUBLIC_KEY = 'UBEnjCK9yGIiptiNq'
 
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+const NAME_RE = /^[a-zA-Z\s'-]{2,50}$/
+
 const contactInfo = [
   {
     icon: FiMail,
@@ -30,29 +33,65 @@ const contactInfo = [
   },
 ]
 
+function validate(form) {
+  const errors = {}
+  if (!form.name.trim()) errors.name = 'Name is required.'
+  else if (!NAME_RE.test(form.name.trim())) errors.name = 'Enter a valid name (letters only, 2–50 chars).'
+  if (!form.email.trim()) errors.email = 'Email is required.'
+  else if (!EMAIL_RE.test(form.email.trim())) errors.email = 'Enter a valid email address.'
+  if (!form.message.trim()) errors.message = 'Message is required.'
+  else if (form.message.trim().length < 10) errors.message = 'Message must be at least 10 characters.'
+  return errors
+}
+
 export default function Contact() {
   const formRef = useRef()
-  const [status, setStatus] = useState('idle') // idle | loading | success | error
+  const [status, setStatus] = useState('idle')
   const [form, setForm] = useState({ name: '', email: '', message: '' })
+  const [errors, setErrors] = useState({})
+  const [touched, setTouched] = useState({})
 
-  const handleChange = e => setForm(f => ({ ...f, [e.target.name]: e.target.value }))
+  const handleChange = e => {
+    const { name, value } = e.target
+    const updated = { ...form, [name]: value }
+    setForm(updated)
+    if (touched[name]) {
+      const errs = validate(updated)
+      setErrors(prev => ({ ...prev, [name]: errs[name] }))
+    }
+  }
+
+  const handleBlur = e => {
+    const { name } = e.target
+    setTouched(prev => ({ ...prev, [name]: true }))
+    const errs = validate(form)
+    setErrors(prev => ({ ...prev, [name]: errs[name] }))
+  }
 
   const handleSubmit = async e => {
     e.preventDefault()
+    setTouched({ name: true, email: true, message: true })
+    const errs = validate(form)
+    setErrors(errs)
+    if (Object.keys(errs).length > 0) return
     setStatus('loading')
     try {
-      await emailjs.sendForm(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_TEMPLATE_ID,
-        formRef.current,
-        EMAILJS_PUBLIC_KEY
-      )
+      await emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, formRef.current, EMAILJS_PUBLIC_KEY)
       setStatus('success')
       setForm({ name: '', email: '', message: '' })
+      setTouched({})
+      setErrors({})
     } catch {
       setStatus('error')
     }
   }
+
+  const fieldClass = (name) =>
+    `w-full px-4 py-2.5 rounded-xl text-sm bg-gray-50 dark:bg-gray-900 border ${
+      errors[name] && touched[name]
+        ? 'border-red-400 dark:border-red-500 focus:ring-red-400'
+        : 'border-gray-200 dark:border-gray-600 focus:ring-indigo-500'
+    } text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:border-transparent transition-all`
 
   return (
     <section id="contact" className="section-padding bg-gray-50 dark:bg-gray-900/50">
@@ -71,7 +110,6 @@ export default function Contact() {
                 Whether you have a role in mind, a project to discuss, or just want to connect —
                 my inbox is always open. I'll get back to you within 24 hours.
               </p>
-
               <div className="space-y-4">
                 {contactInfo.map(({ icon: Icon, label, value, href }) => (
                   <a
@@ -97,6 +135,7 @@ export default function Contact() {
             <motion.form
               ref={formRef}
               onSubmit={handleSubmit}
+              noValidate
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
@@ -105,42 +144,63 @@ export default function Contact() {
             >
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1.5">Name</label>
+                  <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1.5">
+                    Name <span className="text-red-400">*</span>
+                  </label>
                   <input
                     type="text"
                     name="name"
                     value={form.name}
                     onChange={handleChange}
-                    required
+                    onBlur={handleBlur}
                     placeholder="Your name"
-                    className="w-full px-4 py-2.5 rounded-xl text-sm bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-600 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
+                    className={fieldClass('name')}
                   />
+                  {errors.name && touched.name && (
+                    <p className="mt-1 text-xs text-red-500 flex items-center gap-1">
+                      <FiAlertCircle size={11} /> {errors.name}
+                    </p>
+                  )}
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1.5">Email</label>
+                  <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1.5">
+                    Email <span className="text-red-400">*</span>
+                  </label>
                   <input
                     type="email"
                     name="email"
                     value={form.email}
                     onChange={handleChange}
-                    required
+                    onBlur={handleBlur}
                     placeholder="your@email.com"
-                    className="w-full px-4 py-2.5 rounded-xl text-sm bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-600 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
+                    className={fieldClass('email')}
                   />
+                  {errors.email && touched.email && (
+                    <p className="mt-1 text-xs text-red-500 flex items-center gap-1">
+                      <FiAlertCircle size={11} /> {errors.email}
+                    </p>
+                  )}
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1.5">Message</label>
+                <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1.5">
+                  Message <span className="text-red-400">*</span>
+                </label>
                 <textarea
                   name="message"
                   value={form.message}
                   onChange={handleChange}
-                  required
+                  onBlur={handleBlur}
                   rows={5}
                   placeholder="Tell me about the opportunity or project..."
-                  className="w-full px-4 py-2.5 rounded-xl text-sm bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-600 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all resize-none"
+                  className={`${fieldClass('message')} resize-none`}
                 />
+                {errors.message && touched.message && (
+                  <p className="mt-1 text-xs text-red-500 flex items-center gap-1">
+                    <FiAlertCircle size={11} /> {errors.message}
+                  </p>
+                )}
               </div>
 
               <button

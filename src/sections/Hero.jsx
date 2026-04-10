@@ -67,16 +67,16 @@ export default function Hero() {
               offset={-64}
               className="px-7 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition-all duration-200 cursor-pointer shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:-translate-y-0.5"
             >
-              View Projects
+              View My Work
             </Link>
             <Link
-              to="contact"
+              to="about"
               smooth
               duration={500}
               offset={-64}
               className="px-7 py-3 rounded-xl border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 font-semibold text-sm hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all duration-200 cursor-pointer hover:-translate-y-0.5"
             >
-              Contact Me
+              About Me
             </Link>
           </motion.div>
 
