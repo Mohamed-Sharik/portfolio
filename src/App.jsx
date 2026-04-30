@@ -6,6 +6,8 @@ import Projects from './sections/Projects'
 import Experience from './sections/Experience'
 import Skills from './sections/Skills'
 import About from './sections/About'
+import Education from './sections/Education'
+import Testimonials from './sections/Testimonials'
 import Contact from './sections/Contact'
 
 export default function App() {
@@ -19,7 +21,9 @@ export default function App() {
         <Projects />
         <Experience />
         <Skills />
+        <Education />
         <About />
+        <Testimonials />
         <Contact />
       </main>
       <Footer />

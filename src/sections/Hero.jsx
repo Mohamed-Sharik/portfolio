@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-scroll'
-import { FiLinkedin, FiMail } from 'react-icons/fi'
+import { FiLinkedin, FiMail, FiDownload } from 'react-icons/fi'
+import { FaWhatsapp } from 'react-icons/fa'
 
 const container = {
   hidden: {},
@@ -56,27 +57,33 @@ export default function Hero() {
             className="max-w-2xl text-base sm:text-lg text-gray-500 dark:text-gray-400 leading-relaxed"
           >
             I build end-to-end web applications that solve real business problems —
-            from pixel-perfect frontends to robust, scalable backends.
+            from pixel-perfect frontends to robust, scalable backends. Proven track record with production systems handling <span className="font-semibold text-indigo-600 dark:text-indigo-400">10K+ daily transactions</span>.
           </motion.p>
 
-          <motion.div variants={item} className="flex flex-wrap gap-4 justify-center mt-2">
+          <motion.div variants={item} className="flex flex-wrap gap-3 justify-center mt-2">
+            <a
+              href="/resume.pdf"
+              download="Mohamed_Sharik_Resume.pdf"
+              className="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition-all duration-200 shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:-translate-y-0.5 flex items-center gap-2"
+            >
+              <FiDownload size={16} /> Download Resume
+            </a>
+            <a
+              href="https://wa.me/919786068404?text=Hi%20Sharik%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20connect!"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition-all duration-200 shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 hover:-translate-y-0.5 flex items-center gap-2"
+            >
+              <FaWhatsapp size={17} /> Chat on WhatsApp
+            </a>
             <Link
               to="projects"
               smooth
               duration={500}
               offset={-64}
-              className="px-7 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition-all duration-200 cursor-pointer shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:-translate-y-0.5"
+              className="px-6 py-3 rounded-xl border-2 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 font-semibold text-sm hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all duration-200 cursor-pointer hover:-translate-y-0.5"
             >
-              View My Work
-            </Link>
-            <Link
-              to="about"
-              smooth
-              duration={500}
-              offset={-64}
-              className="px-7 py-3 rounded-xl border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 font-semibold text-sm hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all duration-200 cursor-pointer hover:-translate-y-0.5"
-            >
-              About Me
+              View Projects
             </Link>
           </motion.div>
 

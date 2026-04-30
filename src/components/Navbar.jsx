@@ -2,12 +2,14 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-scroll'
 import { motion, AnimatePresence } from 'framer-motion'
 import { HiSun, HiMoon, HiMenu, HiX } from 'react-icons/hi'
+import { FiDownload } from 'react-icons/fi'
 import { useActiveSection } from '../hooks/useActiveSection'
 
 const NAV_LINKS = [
   { id: 'projects', label: 'projects' },
   { id: 'experience', label: 'experience' },
   { id: 'skills', label: 'skills' },
+  { id: 'education', label: 'education' },
   { id: 'about', label: 'about' },
   { id: 'contact', label: 'contact' },
 ]
@@ -64,6 +66,13 @@ export default function Navbar({ dark, toggleTheme }) {
         </ul>
 
         <div className="flex items-center gap-3">
+          <a
+            href="/resume.pdf"
+            download="Mohamed_Sharik_Resume.pdf"
+            className="hidden sm:flex items-center gap-1.5 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-all duration-200 shadow-sm hover:shadow-md hover:-translate-y-0.5"
+          >
+            <FiDownload size={14} /> Resume
+          </a>
           <button
             onClick={toggleTheme}
             aria-label="Toggle theme"
@@ -109,6 +118,15 @@ export default function Navbar({ dark, toggleTheme }) {
                   </Link>
                 </li>
               ))}
+              <li className="px-6 py-2">
+                <a
+                  href="/resume.pdf"
+                  download="Mohamed_Sharik_Resume.pdf"
+                  className="flex items-center gap-2 px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold justify-center"
+                >
+                  <FiDownload size={14} /> Download Resume
+                </a>
+              </li>
             </ul>
           </motion.div>
         )}

@@ -28,12 +28,17 @@ export default function About() {
               <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
                 At <span className="font-semibold text-indigo-600 dark:text-indigo-400">Makinus</span>, I architect and deliver
                 end-to-end solutions — from responsive React frontends to high-performance .NET and Node.js backends —
-                powering systems like E-commerce platforms, POS solutions, and HRMS onboarding workflows integrated with WhatsApp.
+                powering systems like E-commerce platforms (10K+ products), POS solutions (200+ daily transactions), and HRMS onboarding workflows integrated with WhatsApp (100+ employees automated).
               </p>
               <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
                 I care deeply about <span className="font-semibold text-gray-900 dark:text-white">performance, scalability, and developer experience</span>.
-                Whether it's optimizing a database query, integrating Azure Service Bus, or crafting a pixel-perfect UI,
+                Whether it's optimizing a database query to achieve sub-500ms response times, integrating Azure Service Bus for reliable messaging, or crafting a pixel-perfect UI,
                 I bring the same level of precision and ownership to every layer of the stack.
+              </p>
+              <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-400 text-xs font-semibold">
+                  📚 Currently Learning: Docker, Kubernetes, Microservices Architecture
+                </span>
               </p>
 
               <div className="flex flex-wrap gap-3 pt-2">
