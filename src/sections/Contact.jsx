@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import SectionWrapper from '../components/SectionWrapper'
 import SectionTitle from '../components/SectionTitle'
 import { FiMail, FiPhone, FiLinkedin, FiSend, FiCheckCircle, FiAlertCircle } from 'react-icons/fi'
+import { trackContactFormSubmit } from '../hooks/useAnalytics'
 
 const EMAILJS_SERVICE_ID = 'service_u1g4l0e'
 const EMAILJS_TEMPLATE_ID = 'template_mry7ttv'
@@ -77,6 +78,7 @@ export default function Contact() {
     setStatus('loading')
     try {
       await emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, formRef.current, EMAILJS_PUBLIC_KEY)
+      trackContactFormSubmit()
       setStatus('success')
       setForm({ name: '', email: '', message: '' })
       setTouched({})

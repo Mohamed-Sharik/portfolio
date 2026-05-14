@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { Link } from 'react-scroll'
 import { FiLinkedin, FiMail, FiDownload } from 'react-icons/fi'
 import { FaWhatsapp } from 'react-icons/fa'
+import { trackResumeDownload, trackOutboundLink } from '../hooks/useAnalytics'
 
 const container = {
   hidden: {},
@@ -64,6 +65,7 @@ export default function Hero() {
             <a
               href="/resume.pdf"
               download="Mohamed_Sharik_Resume.pdf"
+              onClick={trackResumeDownload}
               className="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition-all duration-200 shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:-translate-y-0.5 flex items-center gap-2"
             >
               <FiDownload size={16} /> Download Resume
@@ -72,6 +74,7 @@ export default function Hero() {
               href="https://wa.me/919786068404?text=Hi%20Sharik%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20connect!"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackOutboundLink('WhatsApp')}
               className="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition-all duration-200 shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 hover:-translate-y-0.5 flex items-center gap-2"
             >
               <FaWhatsapp size={17} /> Chat on WhatsApp
@@ -93,6 +96,7 @@ export default function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
+              onClick={() => trackOutboundLink('LinkedIn')}
               className="p-2.5 rounded-xl text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 transition-all duration-200"
             >
               <FiLinkedin size={22} />
