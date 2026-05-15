@@ -1,5 +1,5 @@
-const crypto = require('crypto')
-const jwt = require('jsonwebtoken')
+import crypto from 'crypto'
+import jwt from 'jsonwebtoken'
 
 // In-memory rate limiter (per serverless instance, resets on cold start)
 // Limits to 5 attempts per IP per 60s window
@@ -25,7 +25,7 @@ function securityHeaders(res) {
   res.setHeader('Cache-Control', 'no-store')
 }
 
-module.exports = function handler(req, res) {
+export default function handler(req, res) {
   securityHeaders(res)
 
   if (req.method === 'OPTIONS') return res.status(200).end()

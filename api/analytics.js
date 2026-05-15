@@ -1,5 +1,5 @@
-const jwt = require('jsonwebtoken')
-const { JWT } = require('google-auth-library')
+import jwt from 'jsonwebtoken'
+import { JWT } from 'google-auth-library'
 
 function securityHeaders(res) {
   res.setHeader('X-Content-Type-Options', 'nosniff')
@@ -70,7 +70,7 @@ function parseRows(report, dimKeys, metricKeys) {
   })
 }
 
-module.exports = async function handler(req, res) {
+export default async function handler(req, res) {
   securityHeaders(res)
 
   if (req.method === 'OPTIONS') return res.status(200).end()
