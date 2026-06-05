@@ -23,10 +23,10 @@ function Portfolio() {
       <main>
         <Hero />
         <Projects />
+        <About />
         <Experience />
         <Skills />
         <Education />
-        <About />
         <Testimonials />
         <Contact />
       </main>

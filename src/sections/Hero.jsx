@@ -58,7 +58,7 @@ export default function Hero() {
             className="max-w-2xl text-base sm:text-lg text-gray-500 dark:text-gray-400 leading-relaxed"
           >
             I build end-to-end web applications that solve real business problems —
-            from pixel-perfect frontends to robust, scalable backends. Proven track record with production systems handling <span className="font-semibold text-indigo-600 dark:text-indigo-400">10K+ daily transactions</span>.
+            from pixel-perfect frontends to robust, scalable backends. My work runs in production, including POS systems serving a <span className="font-semibold text-indigo-600 dark:text-indigo-400">70+ outlet retail chain</span>.
           </motion.p>
 
           <motion.div variants={item} className="flex flex-wrap gap-3 justify-center mt-2">

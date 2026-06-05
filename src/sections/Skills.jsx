@@ -33,8 +33,7 @@ const categories = [
     skills: [
       { name: 'Node.js', icon: SiNodedotjs },
       { name: 'Express.js', icon: SiExpress },
-      { name: 'C# / .NET', icon: SiDotnet },
-      { name: '.NET Core', icon: SiDotnet },
+      { name: 'C# / .NET Core', icon: SiDotnet },
       { name: 'Entity Framework', icon: FiServer },
       { name: 'ADO.NET', icon: FiServer },
       { name: 'MVC', icon: FiServer },

@@ -1,8 +1,29 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { FiShoppingCart, FiMonitor, FiUsers, FiSettings, FiX, FiGithub, FiExternalLink } from 'react-icons/fi'
+import { useScrollLock } from '../hooks/useScrollLock'
+import { FiShoppingCart, FiMonitor, FiUsers, FiSettings, FiX, FiGithub, FiExternalLink, FiBookOpen } from 'react-icons/fi'
 
 const projects = [
+  {
+    icon: FiBookOpen,
+    title: 'Darul Quran MPM — Madrasa Platform',
+    category: 'Freelance • Live',
+    color: 'from-teal-500 to-green-500',
+    accent: 'teal',
+    freelance: true,
+    liveUrl: 'https://darulquranmpm.com',
+    metrics: 'Live in production • Public site + Admin portal',
+    problem: 'An Islamic education center (madrasa / maktab) needed a professional online presence along with an admin system to manage its content and day-to-day records digitally — replacing manual, offline processes.',
+    solution: 'Independently designed and built a complete two-part web platform end to end as a freelance project: a public-facing website for the institution and a separate secured admin portal to manage its data and content.',
+    contributions: [
+      'Built the public website for the education center from the ground up',
+      'Developed a separate secured admin portal to manage records and content',
+      'Designed responsive, mobile-first layouts across both portals',
+      'Handled deployment, domain and subdomain setup for production',
+    ],
+    impact: 'Gave the institution a credible online presence and a self-service admin system, moving its operations from manual processes to a managed digital platform.',
+    tech: ['React', 'Node.js', 'Express.js', 'Prisma', 'MySQL', 'Tailwind CSS'],
+  },
   {
     icon: FiShoppingCart,
     title: 'E-Commerce Platform',
@@ -23,20 +44,20 @@ const projects = [
   },
   {
     icon: FiMonitor,
-    title: 'POS System',
+    title: 'Retail & F&B POS Systems',
     category: 'Business Operations Software',
     color: 'from-indigo-500 to-purple-500',
     accent: 'indigo',
-    metrics: '200+ transactions/day • <500ms response time • 15+ stores',
-    problem: 'Retail business required a fast, reliable point-of-sale system to handle billing, inventory, and daily sales reporting.',
-    solution: 'Developed a full-featured POS application with real-time billing, product search, discount management, and end-of-day reporting.',
+    metrics: '70+ outlet café chain • jewellery retail (Madurai & Kerala) • fast billing',
+    problem: 'High-volume retail and food-service businesses need fast, reliable point-of-sale systems for billing, inventory, and daily sales reporting across many outlets.',
+    solution: 'Worked across two production POS products — extending and maintaining the system powering a well-known South Indian café chain with 70+ outlets, and building a jewellery-retail POS deployed for clients in Madurai and Kerala.',
     contributions: [
-      'Built high-performance billing engine with barcode scanning support',
-      'Developed inventory management module with low-stock alerts',
-      'Created sales analytics dashboard with daily/weekly/monthly reports',
-      'Optimized SQL queries for sub-second transaction processing',
+      'Maintain and extend POS features for a 70+ outlet national café chain',
+      'Built a jewellery-retail POS from the ground up, live with clients in Madurai & Kerala',
+      'Developed billing, inventory and discount management with barcode support',
+      'Optimized SQL queries for fast, sub-second transaction processing',
     ],
-    impact: 'Achieved sub-500ms transaction processing and reduced checkout time by 60%.',
+    impact: 'Reliable billing at scale across dozens of outlets, with faster checkout and accurate daily sales reporting.',
     tech: ['React', '.NET Core', 'ADO.NET', 'MSSQL', 'Entity Framework', 'Bootstrap'],
   },
   {
@@ -78,6 +99,13 @@ const projects = [
 ]
 
 const accentMap = {
+  teal: {
+    badge: 'bg-teal-100 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300',
+    dot: 'bg-teal-500',
+    border: 'border-teal-200/60 dark:border-teal-700/30',
+    hover: 'hover:border-teal-300 dark:hover:border-teal-600',
+    tag: 'bg-teal-50 dark:bg-teal-900/20 text-teal-700 dark:text-teal-300 border-teal-100 dark:border-teal-800/30',
+  },
   blue: {
     badge: 'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300',
     dot: 'bg-blue-500',
@@ -111,6 +139,14 @@ const accentMap = {
 function ProjectModal({ project, onClose }) {
   const a = accentMap[project.accent]
   const Icon = project.icon
+
+  useScrollLock()
+  useEffect(() => {
+    const onKey = e => e.key === 'Escape' && onClose()
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [onClose])
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -120,6 +156,9 @@ function ProjectModal({ project, onClose }) {
       onClick={onClose}
     >
       <motion.div
+        role="dialog"
+        aria-modal="true"
+        aria-label={`${project.title} case study`}
         initial={{ opacity: 0, scale: 0.95, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 20 }}
@@ -190,14 +229,37 @@ function ProjectModal({ project, onClose }) {
             </div>
           </div>
 
-          <div className="flex gap-3 pt-2 border-t border-gray-100 dark:border-gray-800">
-            <span className="flex items-center gap-1.5 text-xs text-gray-400 cursor-not-allowed">
-              <FiGithub size={13} /> Private Repo
-            </span>
-            <span className="flex items-center gap-1.5 text-xs text-gray-400 cursor-not-allowed">
-              <FiExternalLink size={13} /> Internal System
-            </span>
-          </div>
+          {project.liveUrl ? (
+            <div className="flex flex-wrap gap-3 pt-2 border-t border-gray-100 dark:border-gray-800">
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-lg bg-gradient-to-r ${project.color} text-white shadow-sm hover:shadow-md transition-all`}
+              >
+                <FiExternalLink size={13} /> Visit Live Site
+              </a>
+              {project.adminUrl && (
+                <a
+                  href={project.adminUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-lg border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all"
+                >
+                  <FiExternalLink size={13} /> Admin Portal
+                </a>
+              )}
+            </div>
+          ) : (
+            <div className="flex gap-3 pt-2 border-t border-gray-100 dark:border-gray-800">
+              <span className="flex items-center gap-1.5 text-xs text-gray-400 cursor-not-allowed">
+                <FiGithub size={13} /> Private Repo
+              </span>
+              <span className="flex items-center gap-1.5 text-xs text-gray-400 cursor-not-allowed">
+                <FiExternalLink size={13} /> Internal System
+              </span>
+            </div>
+          )}
         </div>
       </motion.div>
     </motion.div>
@@ -226,7 +288,10 @@ export default function Projects() {
             </h2>
             <p className="mt-3 text-gray-500 dark:text-gray-400 max-w-lg text-sm sm:text-base">
               Production systems shipped at{' '}
-              <span className="font-semibold text-indigo-600 dark:text-indigo-400">Makinus</span> — not side projects.
+              <span className="font-semibold text-indigo-600 dark:text-indigo-400">Makinus</span>, plus an
+              independent{' '}
+              <span className="font-semibold text-teal-600 dark:text-teal-400">freelance platform</span> built and
+              shipped solo.
             </p>
           </div>
 
@@ -242,7 +307,17 @@ export default function Projects() {
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1, duration: 0.5, ease: 'easeOut' }}
                   whileHover={{ y: -3 }}
-                  className={`group relative rounded-2xl border ${a.border} ${a.hover} bg-white dark:bg-gray-900 p-6 flex flex-col gap-4 transition-all duration-300 hover:shadow-xl hover:shadow-gray-200/50 dark:hover:shadow-gray-950/50 cursor-default`}
+                  onClick={() => setActive(p)}
+                  onKeyDown={e => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault()
+                      setActive(p)
+                    }
+                  }}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`View ${p.title} case study`}
+                  className={`group relative rounded-2xl border ${a.border} ${a.hover} bg-white dark:bg-gray-900 p-6 flex flex-col gap-4 transition-all duration-300 hover:shadow-xl hover:shadow-gray-200/50 dark:hover:shadow-gray-950/50 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500`}
                 >
                   {/* Header */}
                   <div className="flex items-start gap-4">
@@ -281,13 +356,26 @@ export default function Projects() {
                     )}
                   </div>
 
-                  {/* View details CTA */}
-                  <button
-                    onClick={() => setActive(p)}
-                    className={`mt-auto self-start text-xs font-semibold flex items-center gap-1.5 px-4 py-2 rounded-lg bg-gradient-to-r ${p.color} text-white shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5`}
-                  >
-                    View Case Study →
-                  </button>
+                  {/* CTAs */}
+                  <div className="mt-auto flex flex-wrap items-center gap-2">
+                    <button
+                      onClick={() => setActive(p)}
+                      className={`text-xs font-semibold flex items-center gap-1.5 px-4 py-2 rounded-lg bg-gradient-to-r ${p.color} text-white shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5`}
+                    >
+                      View Case Study →
+                    </button>
+                    {p.liveUrl && (
+                      <a
+                        href={p.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={e => e.stopPropagation()}
+                        className="text-xs font-semibold flex items-center gap-1.5 px-4 py-2 rounded-lg border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:border-teal-400 hover:text-teal-600 dark:hover:text-teal-400 transition-all duration-200"
+                      >
+                        <FiExternalLink size={13} /> Live Site
+                      </a>
+                    )}
+                  </div>
                 </motion.article>
               )
             })}

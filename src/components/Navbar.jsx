@@ -7,10 +7,10 @@ import { useActiveSection } from '../hooks/useActiveSection'
 
 const NAV_LINKS = [
   { id: 'projects', label: 'projects' },
+  { id: 'about', label: 'about' },
   { id: 'experience', label: 'experience' },
   { id: 'skills', label: 'skills' },
   { id: 'education', label: 'education' },
-  { id: 'about', label: 'about' },
   { id: 'contact', label: 'contact' },
 ]
 
@@ -73,13 +73,25 @@ export default function Navbar({ dark, toggleTheme }) {
           >
             <FiDownload size={14} /> Resume
           </a>
-          <button
+          <motion.button
             onClick={toggleTheme}
-            aria-label="Toggle theme"
-            className="p-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+            aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+            whileTap={{ scale: 0.85 }}
+            className="relative p-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors overflow-hidden"
           >
-            {dark ? <HiSun size={20} /> : <HiMoon size={20} />}
-          </button>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={dark ? 'sun' : 'moon'}
+                initial={{ rotate: -90, opacity: 0, scale: 0.5 }}
+                animate={{ rotate: 0, opacity: 1, scale: 1 }}
+                exit={{ rotate: 90, opacity: 0, scale: 0.5 }}
+                transition={{ duration: 0.2, ease: 'easeOut' }}
+                className="block"
+              >
+                {dark ? <HiSun size={20} className="text-amber-400" /> : <HiMoon size={20} />}
+              </motion.span>
+            </AnimatePresence>
+          </motion.button>
           <button
             className="md:hidden p-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
             onClick={() => setMenuOpen(o => !o)}
