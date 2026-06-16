@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-scroll'
-import { FiLinkedin, FiMail, FiDownload } from 'react-icons/fi'
+import { FiLinkedin, FiMail, FiDownload, FiGithub } from 'react-icons/fi'
 import { FaWhatsapp } from 'react-icons/fa'
 import { trackResumeDownload, trackOutboundLink } from '../hooks/useAnalytics'
 
@@ -100,6 +100,16 @@ export default function Hero() {
               className="p-2.5 rounded-xl text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 transition-all duration-200"
             >
               <FiLinkedin size={22} />
+            </a>
+            <a
+              href="https://github.com/Mohamed-Sharik"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              onClick={() => trackOutboundLink('GitHub')}
+              className="p-2.5 rounded-xl text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 transition-all duration-200"
+            >
+              <FiGithub size={22} />
             </a>
             <a
               href="mailto:mohamedsharik10@gmail.com"

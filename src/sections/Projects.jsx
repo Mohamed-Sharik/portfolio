@@ -1,6 +1,7 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useScrollLock } from '../hooks/useScrollLock'
+import { useFocusTrap } from '../hooks/useFocusTrap'
 import { FiShoppingCart, FiMonitor, FiUsers, FiSettings, FiX, FiGithub, FiExternalLink, FiBookOpen } from 'react-icons/fi'
 
 const projects = [
@@ -30,7 +31,7 @@ const projects = [
     category: 'Full Stack Web Application',
     color: 'from-blue-500 to-cyan-500',
     accent: 'blue',
-    metrics: '10K+ products • 500+ daily orders • 99.9% uptime',
+    metrics: 'Product catalog • Cart & checkout • Admin dashboard',
     problem: 'Business needed a scalable online store with real-time inventory, order management, and a seamless checkout experience.',
     solution: 'Built a full-stack e-commerce system with a React frontend, .NET Core REST API backend, and MSSQL database — supporting product catalog, cart, orders, and admin dashboard.',
     contributions: [
@@ -39,7 +40,7 @@ const projects = [
       'Integrated Azure Blob Storage for product image management',
       'Built responsive admin dashboard for inventory and order tracking',
     ],
-    impact: 'Reduced order fulfillment errors by 85% and enabled 3x revenue growth through online channel.',
+    impact: 'Gave the business a reliable online sales channel with streamlined, less error-prone order fulfillment.',
     tech: ['React', 'TypeScript', '.NET Core', 'MSSQL', 'Azure Blob Storage', 'Tailwind CSS'],
   },
   {
@@ -55,7 +56,7 @@ const projects = [
       'Maintain and extend POS features for a 70+ outlet national café chain',
       'Built a jewellery-retail POS from the ground up, live with clients in Madurai & Kerala',
       'Developed billing, inventory and discount management with barcode support',
-      'Optimized SQL queries for fast, sub-second transaction processing',
+      'Optimized SQL queries for fast, responsive transaction processing',
     ],
     impact: 'Reliable billing at scale across dozens of outlets, with faster checkout and accurate daily sales reporting.',
     tech: ['React', '.NET Core', 'ADO.NET', 'MSSQL', 'Entity Framework', 'Bootstrap'],
@@ -66,7 +67,7 @@ const projects = [
     category: 'Middleware Integration',
     color: 'from-emerald-500 to-teal-500',
     accent: 'emerald',
-    metrics: '100+ employees onboarded • 90% automation rate • 48hr → 2hr turnaround',
+    metrics: 'Automated onboarding • WhatsApp-driven • Faster turnaround',
     problem: 'HR team needed to onboard new employees digitally via WhatsApp — collecting documents, forms, and approvals without manual intervention.',
     solution: 'Built a middleware service bridging the WhatsApp Business API with the HRMS backend, automating the entire onboarding workflow through conversational flows.',
     contributions: [
@@ -75,7 +76,7 @@ const projects = [
       'Integrated Azure Service Bus for reliable async message processing',
       'Connected middleware to HRMS database for real-time employee record creation',
     ],
-    impact: 'Eliminated 95% of manual HR data entry and reduced onboarding time from 48 hours to 2 hours.',
+    impact: 'Sharply reduced manual HR data entry and shortened onboarding turnaround through end-to-end automation.',
     tech: ['Node.js', 'Express.js', 'Azure Service Bus', 'WhatsApp API', 'MySQL', 'Azure Key Vault'],
   },
   {
@@ -84,7 +85,7 @@ const projects = [
     category: 'Windows Service / Scheduled Jobs',
     color: 'from-orange-500 to-amber-500',
     accent: 'orange',
-    metrics: '50+ automated jobs • 99.5% success rate • 24/7 monitoring',
+    metrics: 'Scheduled jobs • Retry & dead-letter handling • 24/7 operation',
     problem: 'Business processes required automated background tasks — data sync, report generation, and third-party API polling — without manual triggers.',
     solution: 'Developed a robust Windows Service using .NET that runs scheduled background jobs, handles retries, logs failures, and integrates with Azure services.',
     contributions: [
@@ -93,7 +94,7 @@ const projects = [
       'Integrated Azure Redis Cache for job state management',
       'Set up structured logging and alerting for production monitoring',
     ],
-    impact: 'Automated 50+ recurring workflows, saving 20+ hours/week of manual work with 99.5% reliability.',
+    impact: 'Automated recurring workflows, removing repetitive manual work and improving reliability of background processing.',
     tech: ['.NET Core', 'C#', 'Azure Redis', 'Azure Service Bus', 'MSSQL', 'Windows Service'],
   },
 ]
@@ -141,11 +142,7 @@ function ProjectModal({ project, onClose }) {
   const Icon = project.icon
 
   useScrollLock()
-  useEffect(() => {
-    const onKey = e => e.key === 'Escape' && onClose()
-    document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
-  }, [onClose])
+  const dialogRef = useFocusTrap(onClose)
 
   return (
     <motion.div
@@ -156,15 +153,17 @@ function ProjectModal({ project, onClose }) {
       onClick={onClose}
     >
       <motion.div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-label={`${project.title} case study`}
+        tabIndex={-1}
         initial={{ opacity: 0, scale: 0.95, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 20 }}
         transition={{ duration: 0.25, ease: 'easeOut' }}
         onClick={e => e.stopPropagation()}
-        className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-700 shadow-2xl"
+        className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-700 shadow-2xl focus:outline-none"
       >
         {/* Modal header */}
         <div className={`p-6 border-b border-gray-100 dark:border-gray-800 bg-gradient-to-r ${project.color} bg-opacity-5`}>
@@ -180,6 +179,7 @@ function ProjectModal({ project, onClose }) {
             </div>
             <button
               onClick={onClose}
+              aria-label="Close case study"
               className="p-2 rounded-lg text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors flex-shrink-0"
             >
               <FiX size={18} />
@@ -308,16 +308,7 @@ export default function Projects() {
                   transition={{ delay: i * 0.1, duration: 0.5, ease: 'easeOut' }}
                   whileHover={{ y: -3 }}
                   onClick={() => setActive(p)}
-                  onKeyDown={e => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault()
-                      setActive(p)
-                    }
-                  }}
-                  role="button"
-                  tabIndex={0}
-                  aria-label={`View ${p.title} case study`}
-                  className={`group relative rounded-2xl border ${a.border} ${a.hover} bg-white dark:bg-gray-900 p-6 flex flex-col gap-4 transition-all duration-300 hover:shadow-xl hover:shadow-gray-200/50 dark:hover:shadow-gray-950/50 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500`}
+                  className={`group relative rounded-2xl border ${a.border} ${a.hover} bg-white dark:bg-gray-900 p-6 flex flex-col gap-4 transition-all duration-300 hover:shadow-xl hover:shadow-gray-200/50 dark:hover:shadow-gray-950/50 cursor-pointer`}
                 >
                   {/* Header */}
                   <div className="flex items-start gap-4">
@@ -360,6 +351,7 @@ export default function Projects() {
                   <div className="mt-auto flex flex-wrap items-center gap-2">
                     <button
                       onClick={() => setActive(p)}
+                      aria-label={`View ${p.title} case study`}
                       className={`text-xs font-semibold flex items-center gap-1.5 px-4 py-2 rounded-lg bg-gradient-to-r ${p.color} text-white shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5`}
                     >
                       View Case Study →

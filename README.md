@@ -8,14 +8,28 @@ Personal portfolio built with React (Vite), Tailwind CSS, and Framer Motion.
 
 ```
 src/
-├── components/       # Reusable UI components (Navbar, Footer, SectionWrapper, SectionTitle)
-├── sections/         # Page sections (Hero, About, Skills, Projects, Experience, Contact)
-├── hooks/            # Custom hooks (useTheme, useActiveSection)
-├── assets/           # Static assets
+├── components/       # Reusable UI (Navbar, Footer, SectionWrapper, SectionTitle, PasswordGate)
+├── sections/         # Page sections (Hero, About, Skills, Projects, Experience, Education, Testimonials, Contact)
+├── pages/            # Analytics dashboard (lazy-loaded, password-gated)
+├── hooks/            # Custom hooks (useTheme, useActiveSection, useAnalytics, useScrollLock, useFocusTrap)
 ├── App.jsx
 ├── main.jsx
 └── index.css
+api/                  # Vercel serverless functions (auth.js, analytics.js — GA4 dashboard)
+public/               # Static assets (resume.pdf, favicon.svg, og-image.svg, robots.txt, sitemap.xml, manifest)
 ```
+
+## Environment Variables
+
+Copy these into Vercel (and a local `.env` for dev). See `.env` for the full list:
+
+| Var | Purpose |
+|-----|---------|
+| `VITE_GA_MEASUREMENT_ID` | Google Analytics 4 measurement ID (client) |
+| `GA_PROPERTY_ID` | GA4 property ID for the dashboard |
+| `GA_SERVICE_ACCOUNT_EMAIL` / `GA_SERVICE_ACCOUNT_PRIVATE_KEY` | GA Data API service account |
+| `ANALYTICS_PASSWORD_HASH` | SHA-256 hash of the `/analytics` password |
+| `JWT_SECRET` | Signs the analytics session JWT |
 
 ---
 

@@ -35,3 +35,19 @@
 ::-webkit-scrollbar-thumb {
   @apply bg-indigo-400 rounded-full;
 }
+
+/* Respect users who prefer reduced motion: disable smooth scroll and any
+   looping CSS animations (floating blobs, pulses, etc.). framer-motion is
+   handled separately via <MotionConfig reducedMotion="user">. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

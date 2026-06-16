@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="Inter, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="0.55" stop-color="#111827"/>
+      <stop offset="1" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#818cf8"/>
+      <stop offset="1" stop-color="#c084fc"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#6366f1" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#a855f7" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="170" cy="140" r="320" fill="url(#glow1)"/>
+  <circle cx="1050" cy="520" r="340" fill="url(#glow2)"/>
+
+  <!-- Logo mark -->
+  <g transform="translate(90,86)">
+    <rect width="72" height="72" rx="16" fill="#6366f1"/>
+    <text x="36" y="48" text-anchor="middle" font-size="26" font-weight="800" fill="#ffffff" letter-spacing="-1">&lt;MS/&gt;</text>
+  </g>
+  <text x="180" y="134" font-size="26" font-weight="600" fill="#cbd5e1" letter-spacing="0.5">mohamed-sharik.vercel.app</text>
+
+  <!-- Availability pill -->
+  <g transform="translate(90,250)">
+    <rect width="412" height="46" rx="23" fill="#6366f1" fill-opacity="0.18" stroke="#6366f1" stroke-opacity="0.5"/>
+    <circle cx="32" cy="23" r="6" fill="#34d399"/>
+    <text x="52" y="31" font-size="17" font-weight="600" fill="#a5b4fc" letter-spacing="1.6">AVAILABLE FOR OPPORTUNITIES</text>
+  </g>
+
+  <!-- Name -->
+  <text x="88" y="392" font-size="88" font-weight="800" fill="#ffffff" letter-spacing="-2">Mohamed Sharik A</text>
+
+  <!-- Title -->
+  <text x="90" y="462" font-size="42" font-weight="700" fill="url(#accent)">Full Stack Software Developer</text>
+
+  <!-- Sub -->
+  <text x="90" y="520" font-size="26" font-weight="400" fill="#94a3b8">React · .NET Core · Node.js · Azure · SQL — production systems, shipped end to end.</text>
+
+  <!-- Bottom accent bar -->
+  <rect x="90" y="556" width="1020" height="4" rx="2" fill="url(#accent)"/>
+</svg>

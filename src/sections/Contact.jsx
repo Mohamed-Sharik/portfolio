@@ -6,9 +6,9 @@ import SectionTitle from '../components/SectionTitle'
 import { FiMail, FiPhone, FiLinkedin, FiSend, FiCheckCircle, FiAlertCircle } from 'react-icons/fi'
 import { trackContactFormSubmit } from '../hooks/useAnalytics'
 
-const EMAILJS_SERVICE_ID = 'service_u1g4l0e'
-const EMAILJS_TEMPLATE_ID = 'template_mry7ttv'
-const EMAILJS_PUBLIC_KEY = 'UBEnjCK9yGIiptiNq'
+const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID
+const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
+const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const NAME_RE = /^[a-zA-Z\s'-]{2,50}$/

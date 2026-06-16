@@ -1,9 +1,10 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import SectionWrapper from '../components/SectionWrapper'
 import SectionTitle from '../components/SectionTitle'
 import { FiCode, FiServer, FiDatabase, FiZap, FiArrowRight, FiX } from 'react-icons/fi'
 import { useScrollLock } from '../hooks/useScrollLock'
+import { useFocusTrap } from '../hooks/useFocusTrap'
 
 const highlights = [
   { icon: FiCode, label: 'Frontend', desc: 'React, TypeScript, Tailwind' },
@@ -16,11 +17,7 @@ const tags = ['Problem Solver', 'Team Player', 'Fast Learner', 'Detail-Oriented'
 
 function AboutModal({ onClose }) {
   useScrollLock()
-  useEffect(() => {
-    const onKey = e => e.key === 'Escape' && onClose()
-    document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
-  }, [onClose])
+  const dialogRef = useFocusTrap(onClose)
 
   return (
     <motion.div
@@ -31,15 +28,17 @@ function AboutModal({ onClose }) {
       onClick={onClose}
     >
       <motion.div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-label="More about Mohamed Sharik"
+        tabIndex={-1}
         initial={{ opacity: 0, scale: 0.95, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 20 }}
         transition={{ duration: 0.25, ease: 'easeOut' }}
         onClick={e => e.stopPropagation()}
-        className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-700 shadow-2xl"
+        className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-700 shadow-2xl focus:outline-none"
       >
         <div className="flex items-center justify-between p-6 border-b border-gray-100 dark:border-gray-800">
           <h3 className="text-xl font-bold text-gray-900 dark:text-white">My story</h3>

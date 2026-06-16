@@ -11,7 +11,6 @@
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
     "chart.js": "^4.5.1",
-    "emailjs-com": "^3.2.0",
     "framer-motion": "^11.3.0",
     "google-auth-library": "^10.6.2",
     "jsonwebtoken": "^9.0.3",

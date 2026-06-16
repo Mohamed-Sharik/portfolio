@@ -1,4 +1,4 @@
-import { FiLinkedin, FiMail, FiHeart } from 'react-icons/fi'
+import { FiLinkedin, FiMail, FiHeart, FiGithub } from 'react-icons/fi'
 
 export default function Footer() {
   return (
@@ -17,6 +17,15 @@ export default function Footer() {
               aria-label="LinkedIn"
             >
               <FiLinkedin size={18} />
+            </a>
+            <a
+              href="https://github.com/Mohamed-Sharik"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gray-400 hover:text-indigo-500 transition-colors"
+              aria-label="GitHub"
+            >
+              <FiGithub size={18} />
             </a>
             <a
               href="mailto:mohamedsharik10@gmail.com"

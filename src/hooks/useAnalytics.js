@@ -53,8 +53,10 @@ function useSectionEngagement() {
       if (el) observer.observe(el)
     })
 
-    // On page unload, flush any sections still in view
-    const handleUnload = () => {
+    // Flush time for any sections still in view. `reset` keeps tracking going
+    // (used when the tab is merely hidden); without it the entry is cleared
+    // (used on terminal page hide).
+    const flush = (reset) => {
       Object.entries(entryTimes).forEach(([id, start]) => {
         const seconds = Math.round((Date.now() - start) / 1000)
         if (seconds > 0) {
@@ -65,14 +67,23 @@ function useSectionEngagement() {
             value: seconds,
           })
         }
+        if (reset) entryTimes[id] = Date.now()
+        else delete entryTimes[id]
       })
     }
 
-    window.addEventListener('beforeunload', handleUnload)
+    // `visibilitychange` + `pagehide` fire reliably on mobile/bfcache, unlike
+    // `beforeunload`, which browsers often skip on phones.
+    const onVisibility = () => { if (document.visibilityState === 'hidden') flush(true) }
+    const onPageHide = () => flush(false)
+
+    document.addEventListener('visibilitychange', onVisibility)
+    window.addEventListener('pagehide', onPageHide)
 
     return () => {
       observer.disconnect()
-      window.removeEventListener('beforeunload', handleUnload)
+      document.removeEventListener('visibilitychange', onVisibility)
+      window.removeEventListener('pagehide', onPageHide)
     }
   }, [])
 }
