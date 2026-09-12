@@ -12,9 +12,6 @@ import { FiServer, FiDatabase, FiCloud, FiMonitor } from 'react-icons/fi'
 const categories = [
   {
     title: 'Frontend',
-    color: 'from-blue-500/10 to-cyan-500/10 dark:from-blue-900/20 dark:to-cyan-900/20',
-    border: 'border-blue-100 dark:border-blue-800/40',
-    iconColor: 'text-blue-600 dark:text-blue-400',
     skills: [
       { name: 'HTML5', icon: SiHtml5 },
       { name: 'CSS3', icon: SiCss },
@@ -27,9 +24,6 @@ const categories = [
   },
   {
     title: 'Backend',
-    color: 'from-indigo-500/10 to-purple-500/10 dark:from-indigo-900/20 dark:to-purple-900/20',
-    border: 'border-indigo-100 dark:border-indigo-800/40',
-    iconColor: 'text-indigo-600 dark:text-indigo-400',
     skills: [
       { name: 'Node.js', icon: SiNodedotjs },
       { name: 'Express.js', icon: SiExpress },
@@ -41,9 +35,6 @@ const categories = [
   },
   {
     title: 'Database',
-    color: 'from-emerald-500/10 to-teal-500/10 dark:from-emerald-900/20 dark:to-teal-900/20',
-    border: 'border-emerald-100 dark:border-emerald-800/40',
-    iconColor: 'text-emerald-600 dark:text-emerald-400',
     skills: [
       { name: 'MS SQL Server', icon: FiDatabase },
       { name: 'MySQL', icon: SiMysql },
@@ -52,9 +43,6 @@ const categories = [
   },
   {
     title: 'Tools & Cloud',
-    color: 'from-orange-500/10 to-amber-500/10 dark:from-orange-900/20 dark:to-amber-900/20',
-    border: 'border-orange-100 dark:border-orange-800/40',
-    iconColor: 'text-orange-600 dark:text-orange-400',
     skills: [
       { name: 'VS Code', icon: FiMonitor },
       { name: 'Visual Studio', icon: FiMonitor },
@@ -96,20 +84,20 @@ export default function Skills() {
                 whileInView="visible"
                 viewport={{ once: true }}
                 variants={cardVariants}
-                className={`p-6 rounded-2xl bg-gradient-to-br ${cat.color} border ${cat.border}`}
+                className="p-6 rounded-2xl bg-zinc-50/50 dark:bg-zinc-900/40 border border-zinc-200/80 dark:border-zinc-800/80 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all duration-300"
               >
-                <h3 className="font-bold text-gray-900 dark:text-white mb-4 text-sm tracking-wide uppercase">
+                <h3 className="font-bold text-zinc-900 dark:text-white mb-4 text-xs tracking-wider uppercase">
                   {cat.title}
                 </h3>
                 <div className="flex flex-wrap gap-2.5">
                   {cat.skills.map(({ name, icon: Icon }) => (
                     <motion.div
                       key={name}
-                      whileHover={{ scale: 1.05, y: -2 }}
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 shadow-sm cursor-default"
+                      whileHover={{ scale: 1.04, y: -2 }}
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-zinc-800/80 border border-zinc-200/80 dark:border-zinc-700/60 shadow-sm cursor-default hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors"
                     >
-                      <Icon size={14} className={cat.iconColor} />
-                      <span className="text-xs font-medium text-gray-700 dark:text-gray-200">{name}</span>
+                      <Icon size={14} className="text-zinc-700 dark:text-zinc-300" />
+                      <span className="text-xs font-medium text-zinc-700 dark:text-zinc-200">{name}</span>
                     </motion.div>
                   ))}
                 </div>

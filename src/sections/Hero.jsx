@@ -19,11 +19,10 @@ export default function Hero() {
       id="hero"
       className="relative min-h-screen flex items-center justify-center overflow-hidden"
     >
-      {/* Animated gradient background */}
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-gradient-to-br from-indigo-50 via-white to-purple-50 dark:from-gray-950 dark:via-gray-900 dark:to-indigo-950" />
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-indigo-300/20 dark:bg-indigo-700/20 rounded-full blur-3xl animate-float" />
-        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-purple-300/20 dark:bg-purple-700/20 rounded-full blur-3xl animate-float" style={{ animationDelay: '3s' }} />
+      {/* Refined subtle background ambient spotlight */}
+      <div className="absolute inset-0 -z-10 pointer-events-none">
+        <div className="absolute inset-0 bg-white dark:bg-[#09090b]" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[450px] bg-[radial-gradient(ellipse_at_top,rgba(120,119,198,0.12),transparent_70%)] dark:bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.06),transparent_70%)]" />
       </div>
 
       <div className="container-max px-4 sm:px-6 lg:px-8 text-center">
@@ -34,39 +33,40 @@ export default function Hero() {
           className="flex flex-col items-center gap-5"
         >
           <motion.div variants={item}>
-            <span className="inline-block px-4 py-1.5 text-xs font-semibold tracking-widest uppercase rounded-full bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-700">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-medium rounded-full bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 shadow-sm">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
               Available for opportunities
             </span>
           </motion.div>
 
           <motion.h1
             variants={item}
-            className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-gray-900 dark:text-white leading-tight"
+            className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-zinc-900 dark:text-white leading-[1.1]"
           >
             Mohamed Sharik A
           </motion.h1>
 
           <motion.p
             variants={item}
-            className="text-xl sm:text-2xl font-medium gradient-text"
+            className="text-xl sm:text-2xl font-medium text-zinc-600 dark:text-zinc-400"
           >
             Full Stack Software Developer
           </motion.p>
 
           <motion.p
             variants={item}
-            className="max-w-2xl text-base sm:text-lg text-gray-500 dark:text-gray-400 leading-relaxed"
+            className="max-w-2xl text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed"
           >
             I build end-to-end web applications that solve real business problems —
-            from pixel-perfect frontends to robust, scalable backends. My work runs in production, including POS systems serving a <span className="font-semibold text-indigo-600 dark:text-indigo-400">70+ outlet retail chain</span>.
+            from pixel-perfect frontends to robust, scalable backends. My work runs in production, including POS systems serving a <span className="font-semibold text-zinc-900 dark:text-zinc-200">70+ outlet retail chain</span>.
           </motion.p>
 
-          <motion.div variants={item} className="flex flex-wrap gap-3 justify-center mt-2">
+          <motion.div variants={item} className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 mt-4 w-full max-w-xs sm:max-w-none mx-auto">
             <a
               href="/resume.pdf"
               download="Mohamed_Sharik_Resume.pdf"
               onClick={trackResumeDownload}
-              className="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition-all duration-200 shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:-translate-y-0.5 flex items-center gap-2"
+              className="w-full sm:w-auto min-h-[44px] px-6 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-100 active:scale-[0.98] text-white dark:text-zinc-950 font-semibold text-sm transition-all duration-200 shadow-sm hover:-translate-y-0.5 flex items-center justify-center gap-2"
             >
               <FiDownload size={16} /> Download Resume
             </a>
@@ -75,31 +75,31 @@ export default function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackOutboundLink('WhatsApp')}
-              className="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition-all duration-200 shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 hover:-translate-y-0.5 flex items-center gap-2"
+              className="w-full sm:w-auto min-h-[44px] px-6 py-3 rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 active:scale-[0.98] text-zinc-800 dark:text-zinc-200 font-semibold text-sm transition-all duration-200 shadow-sm hover:-translate-y-0.5 flex items-center justify-center gap-2"
             >
-              <FaWhatsapp size={17} /> Chat on WhatsApp
+              <FaWhatsapp size={17} className="text-emerald-500" /> Chat on WhatsApp
             </a>
             <Link
               to="projects"
               smooth
               duration={500}
               offset={-64}
-              className="px-6 py-3 rounded-xl border-2 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 font-semibold text-sm hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all duration-200 cursor-pointer hover:-translate-y-0.5"
+              className="w-full sm:w-auto min-h-[44px] px-6 py-3 rounded-xl border border-zinc-300 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 font-semibold text-sm hover:border-zinc-400 dark:hover:border-zinc-700 hover:text-zinc-900 dark:hover:text-white active:scale-[0.98] transition-all duration-200 cursor-pointer hover:-translate-y-0.5 flex items-center justify-center"
             >
               View Projects
             </Link>
           </motion.div>
 
-          <motion.div variants={item} className="flex items-center gap-5 mt-2">
+          <motion.div variants={item} className="flex items-center gap-4 mt-2">
             <a
               href="https://www.linkedin.com/in/mohamed-sharik"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
               onClick={() => trackOutboundLink('LinkedIn')}
-              className="p-2.5 rounded-xl text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 transition-all duration-200"
+              className="p-2.5 rounded-xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-all duration-200"
             >
-              <FiLinkedin size={22} />
+              <FiLinkedin size={20} />
             </a>
             <a
               href="https://github.com/Mohamed-Sharik"
@@ -107,16 +107,16 @@ export default function Hero() {
               rel="noopener noreferrer"
               aria-label="GitHub"
               onClick={() => trackOutboundLink('GitHub')}
-              className="p-2.5 rounded-xl text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 transition-all duration-200"
+              className="p-2.5 rounded-xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-all duration-200"
             >
-              <FiGithub size={22} />
+              <FiGithub size={20} />
             </a>
             <a
               href="mailto:mohamedsharik10@gmail.com"
               aria-label="Email"
-              className="p-2.5 rounded-xl text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 transition-all duration-200"
+              className="p-2.5 rounded-xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-all duration-200"
             >
-              <FiMail size={22} />
+              <FiMail size={20} />
             </a>
           </motion.div>
         </motion.div>
@@ -127,13 +127,13 @@ export default function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.5 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5"
       >
-        <span className="text-xs text-gray-400 dark:text-gray-500 tracking-widest uppercase">Scroll</span>
+        <span className="text-[11px] font-medium text-zinc-400 dark:text-zinc-500 tracking-widest uppercase">Scroll</span>
         <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ repeat: Infinity, duration: 1.5 }}
-          className="w-0.5 h-8 bg-gradient-to-b from-indigo-400 to-transparent rounded-full"
+          animate={{ y: [0, 6, 0] }}
+          transition={{ repeat: Infinity, duration: 1.8 }}
+          className="w-0.5 h-7 bg-gradient-to-b from-zinc-400 dark:from-zinc-600 to-transparent rounded-full"
         />
       </motion.div>
     </section>

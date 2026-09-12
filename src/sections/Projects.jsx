@@ -99,46 +99,15 @@ const projects = [
   },
 ]
 
-const accentMap = {
-  teal: {
-    badge: 'bg-teal-100 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300',
-    dot: 'bg-teal-500',
-    border: 'border-teal-200/60 dark:border-teal-700/30',
-    hover: 'hover:border-teal-300 dark:hover:border-teal-600',
-    tag: 'bg-teal-50 dark:bg-teal-900/20 text-teal-700 dark:text-teal-300 border-teal-100 dark:border-teal-800/30',
-  },
-  blue: {
-    badge: 'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300',
-    dot: 'bg-blue-500',
-    border: 'border-blue-200/60 dark:border-blue-700/30',
-    hover: 'hover:border-blue-300 dark:hover:border-blue-600',
-    tag: 'bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 border-blue-100 dark:border-blue-800/30',
-  },
-  indigo: {
-    badge: 'bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300',
-    dot: 'bg-indigo-500',
-    border: 'border-indigo-200/60 dark:border-indigo-700/30',
-    hover: 'hover:border-indigo-300 dark:hover:border-indigo-600',
-    tag: 'bg-indigo-50 dark:bg-indigo-900/20 text-indigo-700 dark:text-indigo-300 border-indigo-100 dark:border-indigo-800/30',
-  },
-  emerald: {
-    badge: 'bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300',
-    dot: 'bg-emerald-500',
-    border: 'border-emerald-200/60 dark:border-emerald-700/30',
-    hover: 'hover:border-emerald-300 dark:hover:border-emerald-600',
-    tag: 'bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-300 border-emerald-100 dark:border-emerald-800/30',
-  },
-  orange: {
-    badge: 'bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300',
-    dot: 'bg-orange-500',
-    border: 'border-orange-200/60 dark:border-orange-700/30',
-    hover: 'hover:border-orange-300 dark:hover:border-orange-600',
-    tag: 'bg-orange-50 dark:bg-orange-900/20 text-orange-700 dark:text-orange-300 border-orange-100 dark:border-orange-800/30',
-  },
+const cardStyle = {
+  badge: 'bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200/80 dark:border-zinc-700/60',
+  dot: 'bg-zinc-400 dark:bg-zinc-600',
+  border: 'border-zinc-200/80 dark:border-zinc-800/80',
+  hover: 'hover:border-zinc-300 dark:hover:border-zinc-700',
+  tag: 'bg-zinc-100/80 dark:bg-zinc-800/70 text-zinc-600 dark:text-zinc-400 border border-zinc-200/60 dark:border-zinc-700/40',
 }
 
 function ProjectModal({ project, onClose }) {
-  const a = accentMap[project.accent]
   const Icon = project.icon
 
   useScrollLock()
@@ -149,7 +118,7 @@ function ProjectModal({ project, onClose }) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
       onClick={onClose}
     >
       <motion.div
@@ -163,50 +132,50 @@ function ProjectModal({ project, onClose }) {
         exit={{ opacity: 0, scale: 0.95, y: 20 }}
         transition={{ duration: 0.25, ease: 'easeOut' }}
         onClick={e => e.stopPropagation()}
-        className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-700 shadow-2xl focus:outline-none"
+        className="w-full max-w-2xl max-h-[90vh] flex flex-col rounded-2xl bg-white dark:bg-[#09090b] border border-zinc-200 dark:border-zinc-800 shadow-2xl overflow-hidden focus:outline-none"
       >
         {/* Modal header */}
-        <div className={`p-6 border-b border-gray-100 dark:border-gray-800 bg-gradient-to-r ${project.color} bg-opacity-5`}>
+        <div className="p-6 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-900/60 text-zinc-900 dark:text-white flex-shrink-0">
           <div className="flex items-start justify-between gap-4">
             <div className="flex items-center gap-4">
-              <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${project.color} flex items-center justify-center shadow-lg flex-shrink-0`}>
-                <Icon size={22} className="text-white" />
+              <div className="w-12 h-12 rounded-xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 flex items-center justify-center shadow-sm flex-shrink-0 text-zinc-900 dark:text-zinc-100">
+                <Icon size={22} />
               </div>
               <div>
-                <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${a.badge}`}>{project.category}</span>
-                <h3 className="text-xl font-bold text-gray-900 dark:text-white mt-1">{project.title}</h3>
+                <span className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${cardStyle.badge}`}>{project.category}</span>
+                <h3 className="text-xl font-bold text-zinc-900 dark:text-white mt-1">{project.title}</h3>
               </div>
             </div>
             <button
               onClick={onClose}
               aria-label="Close case study"
-              className="p-2 rounded-lg text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors flex-shrink-0"
+              className="p-2 rounded-xl text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors focus-visible:ring-2 focus-visible:ring-zinc-500 flex-shrink-0"
             >
               <FiX size={18} />
             </button>
           </div>
         </div>
 
-        <div className="p-6 space-y-6">
+        <div className="p-6 space-y-6 overflow-y-auto">
           {/* Problem */}
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-2">The Problem</p>
-            <p className="text-gray-700 dark:text-gray-300 leading-relaxed">{project.problem}</p>
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 mb-2">The Problem</p>
+            <p className="text-zinc-700 dark:text-zinc-300 leading-relaxed text-sm sm:text-base">{project.problem}</p>
           </div>
 
           {/* Solution */}
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-2">What I Built</p>
-            <p className="text-gray-700 dark:text-gray-300 leading-relaxed">{project.solution}</p>
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 mb-2">What I Built</p>
+            <p className="text-zinc-700 dark:text-zinc-300 leading-relaxed text-sm sm:text-base">{project.solution}</p>
           </div>
 
           {/* Contributions */}
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-3">Key Contributions</p>
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 mb-3">Key Contributions</p>
             <ul className="space-y-2">
               {project.contributions.map(c => (
-                <li key={c} className="flex items-start gap-3 text-sm text-gray-700 dark:text-gray-300">
-                  <span className={`mt-1.5 w-1.5 h-1.5 rounded-full ${a.dot} flex-shrink-0`} />
+                <li key={c} className="flex items-start gap-3 text-sm text-zinc-700 dark:text-zinc-300">
+                  <span className={`mt-1.5 w-1.5 h-1.5 rounded-full ${cardStyle.dot} flex-shrink-0`} />
                   {c}
                 </li>
               ))}
@@ -214,28 +183,28 @@ function ProjectModal({ project, onClose }) {
           </div>
 
           {/* Impact */}
-          <div className={`p-4 rounded-xl border ${a.border} bg-gray-50 dark:bg-gray-800/50`}>
-            <p className="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-1.5">Impact</p>
-            <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">{project.impact}</p>
+          <div className="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/40">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 mb-1.5">Impact</p>
+            <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">{project.impact}</p>
           </div>
 
           {/* Tech */}
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-3">Tech Stack</p>
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 mb-3">Tech Stack</p>
             <div className="flex flex-wrap gap-2">
               {project.tech.map(t => (
-                <span key={t} className={`px-3 py-1 text-xs font-medium rounded-lg border ${a.tag}`}>{t}</span>
+                <span key={t} className={`px-3 py-1 text-xs font-medium rounded-lg ${cardStyle.tag}`}>{t}</span>
               ))}
             </div>
           </div>
 
           {project.liveUrl ? (
-            <div className="flex flex-wrap gap-3 pt-2 border-t border-gray-100 dark:border-gray-800">
+            <div className="flex flex-wrap gap-3 pt-2 border-t border-zinc-100 dark:border-zinc-800">
               <a
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-lg bg-gradient-to-r ${project.color} text-white shadow-sm hover:shadow-md transition-all`}
+                className="flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-100 text-white dark:text-zinc-950 shadow-sm hover:shadow-md transition-all"
               >
                 <FiExternalLink size={13} /> Visit Live Site
               </a>
@@ -244,18 +213,18 @@ function ProjectModal({ project, onClose }) {
                   href={project.adminUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-lg border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all"
+                  className="flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-lg border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-500 transition-all"
                 >
                   <FiExternalLink size={13} /> Admin Portal
                 </a>
               )}
             </div>
           ) : (
-            <div className="flex gap-3 pt-2 border-t border-gray-100 dark:border-gray-800">
-              <span className="flex items-center gap-1.5 text-xs text-gray-400 cursor-not-allowed">
+            <div className="flex gap-3 pt-2 border-t border-zinc-100 dark:border-zinc-800">
+              <span className="flex items-center gap-1.5 text-xs text-zinc-400 dark:text-zinc-500 cursor-not-allowed">
                 <FiGithub size={13} /> Private Repo
               </span>
-              <span className="flex items-center gap-1.5 text-xs text-gray-400 cursor-not-allowed">
+              <span className="flex items-center gap-1.5 text-xs text-zinc-400 dark:text-zinc-500 cursor-not-allowed">
                 <FiExternalLink size={13} /> Internal System
               </span>
             </div>
@@ -278,19 +247,19 @@ export default function Projects() {
           viewport={{ once: true }}
           transition={{ duration: 0.55, ease: 'easeOut' }}
         >
-          {/* Left-aligned section header */}
+          {/* Section header */}
           <div className="mb-12">
-            <span className="text-xs font-bold tracking-widest uppercase text-indigo-500 dark:text-indigo-400">
+            <span className="text-xs font-semibold tracking-widest uppercase text-zinc-500 dark:text-zinc-400">
               Selected Work
             </span>
-            <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white">
+            <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold text-zinc-900 dark:text-white">
               What I've Built
             </h2>
-            <p className="mt-3 text-gray-500 dark:text-gray-400 max-w-lg text-sm sm:text-base">
+            <p className="mt-3 text-zinc-500 dark:text-zinc-400 max-w-lg text-sm sm:text-base">
               Production systems shipped at{' '}
-              <span className="font-semibold text-indigo-600 dark:text-indigo-400">Makinus</span>, plus an
+              <span className="font-semibold text-zinc-900 dark:text-white">Makinus</span>, plus an
               independent{' '}
-              <span className="font-semibold text-teal-600 dark:text-teal-400">freelance platform</span> built and
+              <span className="font-semibold text-zinc-900 dark:text-white">freelance platform</span> built and
               shipped solo.
             </p>
           </div>
@@ -298,7 +267,6 @@ export default function Projects() {
           <div className="grid lg:grid-cols-2 gap-5">
             {projects.map((p, i) => {
               const Icon = p.icon
-              const a = accentMap[p.accent]
               return (
                 <motion.article
                   key={p.title}
@@ -308,28 +276,28 @@ export default function Projects() {
                   transition={{ delay: i * 0.1, duration: 0.5, ease: 'easeOut' }}
                   whileHover={{ y: -3 }}
                   onClick={() => setActive(p)}
-                  className={`group relative rounded-2xl border ${a.border} ${a.hover} bg-white dark:bg-gray-900 p-6 flex flex-col gap-4 transition-all duration-300 hover:shadow-xl hover:shadow-gray-200/50 dark:hover:shadow-gray-950/50 cursor-pointer`}
+                  className="group relative rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-900/50 p-6 flex flex-col gap-4 transition-all duration-300 hover:border-zinc-300 dark:hover:border-zinc-700 hover:shadow-xl dark:hover:shadow-zinc-950/60 cursor-pointer"
                 >
                   {/* Header */}
                   <div className="flex items-start gap-4">
-                    <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${p.color} flex items-center justify-center flex-shrink-0 shadow-md`}>
-                      <Icon size={19} className="text-white" />
+                    <div className="w-11 h-11 rounded-xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-700/60 flex items-center justify-center flex-shrink-0 text-zinc-800 dark:text-zinc-200 shadow-sm group-hover:scale-105 transition-transform duration-200">
+                      <Icon size={19} />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${a.badge}`}>{p.category}</span>
-                      <h3 className="font-bold text-gray-900 dark:text-white text-lg leading-tight mt-1">{p.title}</h3>
-                      <p className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold mt-1">{p.metrics}</p>
+                      <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${cardStyle.badge}`}>{p.category}</span>
+                      <h3 className="font-bold text-zinc-900 dark:text-white text-lg leading-tight mt-1">{p.title}</h3>
+                      <p className="text-xs text-emerald-600 dark:text-emerald-400 font-medium mt-1">{p.metrics}</p>
                     </div>
                   </div>
 
                   {/* Problem preview */}
-                  <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed line-clamp-2">{p.problem}</p>
+                  <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-2">{p.problem}</p>
 
                   {/* Top 2 contributions */}
                   <ul className="space-y-1.5">
                     {p.contributions.slice(0, 2).map(c => (
-                      <li key={c} className="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-300">
-                        <span className={`mt-1.5 w-1.5 h-1.5 rounded-full ${a.dot} flex-shrink-0`} />
+                      <li key={c} className="flex items-start gap-2 text-sm text-zinc-600 dark:text-zinc-300">
+                        <span className={`mt-1.5 w-1.5 h-1.5 rounded-full ${cardStyle.dot} flex-shrink-0`} />
                         {c}
                       </li>
                     ))}
@@ -338,21 +306,21 @@ export default function Projects() {
                   {/* Tech pills */}
                   <div className="flex flex-wrap gap-1.5">
                     {p.tech.slice(0, 4).map(t => (
-                      <span key={t} className={`px-2.5 py-0.5 text-xs font-medium rounded-md border ${a.tag}`}>{t}</span>
+                      <span key={t} className={`px-2.5 py-0.5 text-xs font-medium rounded-md ${cardStyle.tag}`}>{t}</span>
                     ))}
                     {p.tech.length > 4 && (
-                      <span className="px-2.5 py-0.5 text-xs font-medium rounded-md border border-gray-200 dark:border-gray-700 text-gray-400">
+                      <span className="px-2.5 py-0.5 text-xs font-medium rounded-md border border-zinc-200 dark:border-zinc-800 text-zinc-400 dark:text-zinc-500">
                         +{p.tech.length - 4} more
                       </span>
                     )}
                   </div>
 
                   {/* CTAs */}
-                  <div className="mt-auto flex flex-wrap items-center gap-2">
+                  <div className="mt-auto flex flex-wrap items-center gap-2 pt-2">
                     <button
                       onClick={() => setActive(p)}
                       aria-label={`View ${p.title} case study`}
-                      className={`text-xs font-semibold flex items-center gap-1.5 px-4 py-2 rounded-lg bg-gradient-to-r ${p.color} text-white shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5`}
+                      className="text-xs font-semibold flex items-center gap-1.5 px-4 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-100 text-white dark:text-zinc-950 shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5"
                     >
                       View Case Study →
                     </button>
@@ -362,7 +330,7 @@ export default function Projects() {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={e => e.stopPropagation()}
-                        className="text-xs font-semibold flex items-center gap-1.5 px-4 py-2 rounded-lg border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:border-teal-400 hover:text-teal-600 dark:hover:text-teal-400 transition-all duration-200"
+                        className="text-xs font-semibold flex items-center gap-1.5 px-4 py-2 rounded-lg border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-500 transition-all duration-200"
                       >
                         <FiExternalLink size={13} /> Live Site
                       </a>

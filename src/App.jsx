@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
+import { MotionConfig } from 'framer-motion'
 import { useTheme } from './hooks/useTheme'
 import useAnalytics from './hooks/useAnalytics'
 import Navbar from './components/Navbar'
@@ -47,12 +48,14 @@ function Portfolio() {
 
 export default function App() {
   return (
-    <Suspense fallback={null}>
-      <Routes>
-        <Route path="/" element={<Portfolio />} />
-        <Route path="/analytics" element={<Analytics />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </Suspense>
+    <MotionConfig reducedMotion="user">
+      <Suspense fallback={null}>
+        <Routes>
+          <Route path="/" element={<Portfolio />} />
+          <Route path="/analytics" element={<Analytics />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </Suspense>
+    </MotionConfig>
   )
 }

@@ -9,6 +9,7 @@ export function useTheme() {
 
   useEffect(() => {
     const root = document.documentElement
+    const themeColor = dark ? '#030712' : '#ffffff'
     if (dark) {
       root.classList.add('dark')
       localStorage.setItem('theme', 'dark')
@@ -16,6 +17,9 @@ export function useTheme() {
       root.classList.remove('dark')
       localStorage.setItem('theme', 'light')
     }
+    document.querySelectorAll('meta[name="theme-color"]').forEach(el => {
+      el.setAttribute('content', themeColor)
+    })
   }, [dark])
 
   return { dark, toggle: () => setDark(d => !d) }

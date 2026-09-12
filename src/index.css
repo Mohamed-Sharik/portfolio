@@ -9,7 +9,7 @@
     overflow-x: hidden;
   }
   body {
-    @apply font-sans bg-white text-gray-900 dark:bg-gray-950 dark:text-gray-100 transition-colors duration-300;
+    @apply font-sans bg-white text-zinc-900 dark:bg-[#09090b] dark:text-zinc-100 transition-colors duration-300;
     overflow-x: hidden;
   }
 }
@@ -22,7 +22,7 @@
     @apply max-w-6xl mx-auto;
   }
   .gradient-text {
-    @apply bg-gradient-to-r from-indigo-500 to-purple-600 bg-clip-text text-transparent;
+    @apply bg-gradient-to-b from-zinc-900 via-zinc-800 to-zinc-600 dark:from-white dark:via-zinc-200 dark:to-zinc-400 bg-clip-text text-transparent;
   }
 }
 
@@ -30,10 +30,10 @@
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  @apply bg-gray-100 dark:bg-gray-900;
+  @apply bg-transparent dark:bg-[#09090b];
 }
 ::-webkit-scrollbar-thumb {
-  @apply bg-indigo-400 rounded-full;
+  @apply bg-zinc-300 dark:bg-zinc-800 hover:bg-zinc-400 dark:hover:bg-zinc-700 rounded-full;
 }
 
 /* Respect users who prefer reduced motion: disable smooth scroll and any

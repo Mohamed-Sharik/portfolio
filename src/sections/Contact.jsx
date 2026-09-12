@@ -89,14 +89,14 @@ export default function Contact() {
   }
 
   const fieldClass = (name) =>
-    `w-full px-4 py-2.5 rounded-xl text-sm bg-gray-50 dark:bg-gray-900 border ${
+    `w-full px-4 py-2.5 rounded-xl text-sm bg-zinc-50 dark:bg-zinc-900 border ${
       errors[name] && touched[name]
-        ? 'border-red-400 dark:border-red-500 focus:ring-red-400'
-        : 'border-gray-200 dark:border-gray-600 focus:ring-indigo-500'
-    } text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:border-transparent transition-all`
+        ? 'border-red-400 dark:border-red-500 focus:ring-red-400/20'
+        : 'border-zinc-200 dark:border-zinc-800 focus:border-zinc-400 dark:focus:border-zinc-600 focus:ring-zinc-500/10'
+    } text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:ring-2 transition-all`
 
   return (
-    <section id="contact" className="section-padding bg-gray-50 dark:bg-gray-900/50">
+    <section id="contact" className="section-padding bg-zinc-50/50 dark:bg-zinc-950/40 border-t border-zinc-200/60 dark:border-zinc-800/60">
       <div className="container-max">
         <SectionWrapper>
           <SectionTitle
@@ -108,7 +108,7 @@ export default function Contact() {
           <div className="grid lg:grid-cols-2 gap-10 max-w-5xl mx-auto">
             {/* Contact info */}
             <div className="space-y-6">
-              <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
+              <p className="text-zinc-600 dark:text-zinc-300 leading-relaxed">
                 Whether you have a role in mind, a project to discuss, or just want to connect —
                 my inbox is always open. I'll get back to you within 24 hours.
               </p>
@@ -119,14 +119,14 @@ export default function Contact() {
                     href={href}
                     target={href.startsWith('http') ? '_blank' : undefined}
                     rel="noopener noreferrer"
-                    className="flex items-center gap-4 p-4 rounded-xl bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 hover:border-indigo-300 dark:hover:border-indigo-600 hover:shadow-md transition-all duration-200 group"
+                    className="flex items-center gap-4 p-4 rounded-xl bg-white dark:bg-zinc-900/50 border border-zinc-200/80 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 hover:shadow-sm transition-all duration-200 group"
                   >
-                    <div className="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-900/50 flex items-center justify-center flex-shrink-0 group-hover:bg-indigo-600 transition-colors duration-200">
-                      <Icon size={18} className="text-indigo-600 dark:text-indigo-400 group-hover:text-white transition-colors duration-200" />
+                    <div className="w-10 h-10 rounded-xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-200/60 dark:border-zinc-700/60 flex items-center justify-center flex-shrink-0 group-hover:bg-zinc-900 group-hover:text-white dark:group-hover:bg-white dark:group-hover:text-zinc-950 transition-colors duration-200 text-zinc-700 dark:text-zinc-300">
+                      <Icon size={18} />
                     </div>
                     <div>
-                      <p className="text-xs text-gray-400 dark:text-gray-500">{label}</p>
-                      <p className="text-sm font-medium text-gray-800 dark:text-gray-200">{value}</p>
+                      <p className="text-xs text-zinc-400 dark:text-zinc-500">{label}</p>
+                      <p className="text-sm font-medium text-zinc-800 dark:text-zinc-200">{value}</p>
                     </div>
                   </a>
                 ))}
@@ -142,43 +142,49 @@ export default function Contact() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.55, ease: 'easeOut' }}
-              className="space-y-4 p-6 rounded-2xl bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700"
+              className="space-y-4 p-6 rounded-2xl bg-white dark:bg-zinc-900/50 border border-zinc-200/80 dark:border-zinc-800 shadow-sm"
             >
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1.5">
+                  <label htmlFor="contact-name" className="block text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-1.5">
                     Name <span className="text-red-400">*</span>
                   </label>
                   <input
+                    id="contact-name"
                     type="text"
                     name="name"
                     value={form.name}
                     onChange={handleChange}
                     onBlur={handleBlur}
                     placeholder="Your name"
+                    aria-invalid={Boolean(errors.name && touched.name)}
+                    aria-describedby={errors.name && touched.name ? 'contact-name-error' : undefined}
                     className={fieldClass('name')}
                   />
                   {errors.name && touched.name && (
-                    <p className="mt-1 text-xs text-red-500 flex items-center gap-1">
+                    <p id="contact-name-error" role="alert" className="mt-1 text-xs text-red-500 flex items-center gap-1">
                       <FiAlertCircle size={11} /> {errors.name}
                     </p>
                   )}
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1.5">
+                  <label htmlFor="contact-email" className="block text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-1.5">
                     Email <span className="text-red-400">*</span>
                   </label>
                   <input
+                    id="contact-email"
                     type="email"
                     name="email"
                     value={form.email}
                     onChange={handleChange}
                     onBlur={handleBlur}
                     placeholder="your@email.com"
+                    aria-invalid={Boolean(errors.email && touched.email)}
+                    aria-describedby={errors.email && touched.email ? 'contact-email-error' : undefined}
                     className={fieldClass('email')}
                   />
                   {errors.email && touched.email && (
-                    <p className="mt-1 text-xs text-red-500 flex items-center gap-1">
+                    <p id="contact-email-error" role="alert" className="mt-1 text-xs text-red-500 flex items-center gap-1">
                       <FiAlertCircle size={11} /> {errors.email}
                     </p>
                   )}
@@ -186,20 +192,23 @@ export default function Contact() {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1.5">
+                <label htmlFor="contact-message" className="block text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-1.5">
                   Message <span className="text-red-400">*</span>
                 </label>
                 <textarea
+                  id="contact-message"
                   name="message"
                   value={form.message}
                   onChange={handleChange}
                   onBlur={handleBlur}
                   rows={5}
                   placeholder="Tell me about the opportunity or project..."
+                  aria-invalid={Boolean(errors.message && touched.message)}
+                  aria-describedby={errors.message && touched.message ? 'contact-message-error' : undefined}
                   className={`${fieldClass('message')} resize-none`}
                 />
                 {errors.message && touched.message && (
-                  <p className="mt-1 text-xs text-red-500 flex items-center gap-1">
+                  <p id="contact-message-error" role="alert" className="mt-1 text-xs text-red-500 flex items-center gap-1">
                     <FiAlertCircle size={11} /> {errors.message}
                   </p>
                 )}
@@ -208,7 +217,7 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={status === 'loading'}
-                className="w-full flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold text-sm transition-all duration-200 shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:-translate-y-0.5"
+                className="w-full flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-100 disabled:opacity-60 disabled:cursor-not-allowed text-white dark:text-zinc-950 font-semibold text-sm transition-all duration-200 shadow-sm hover:-translate-y-0.5"
               >
                 {status === 'loading' ? (
                   <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />

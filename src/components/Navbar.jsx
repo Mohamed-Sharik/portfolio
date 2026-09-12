@@ -30,7 +30,7 @@ export default function Navbar({ dark, toggleTheme }) {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-white/90 dark:bg-gray-950/90 backdrop-blur-md shadow-sm'
+          ? 'bg-white/80 dark:bg-[#09090b]/80 backdrop-blur-md border-b border-zinc-200/80 dark:border-zinc-800/80 shadow-sm'
           : 'bg-transparent'
       }`}
     >
@@ -39,9 +39,10 @@ export default function Navbar({ dark, toggleTheme }) {
           to="hero"
           smooth
           duration={500}
-          className="text-lg font-bold gradient-text cursor-pointer select-none"
+          className="text-lg font-bold cursor-pointer select-none flex items-center"
         >
-          <span className="gradient-text">&lt;MS</span><span className="text-gray-900 dark:text-white">/&gt;</span>
+          <span className="font-mono text-base font-bold tracking-tight text-zinc-900 dark:text-white">&lt;MS</span>
+          <span className="font-mono text-base font-bold text-zinc-400 dark:text-zinc-500">/&gt;</span>
         </Link>
 
         {/* Desktop links */}
@@ -53,10 +54,10 @@ export default function Navbar({ dark, toggleTheme }) {
                 smooth
                 duration={500}
                 offset={-64}
-                className={`text-sm font-medium capitalize cursor-pointer transition-colors duration-200 hover:text-indigo-500 ${
+                className={`text-sm font-medium capitalize cursor-pointer transition-colors duration-200 ${
                   active === id
-                    ? 'text-indigo-500'
-                    : 'text-gray-600 dark:text-gray-300'
+                    ? 'text-zinc-900 dark:text-white font-semibold'
+                    : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
                 }`}
               >
                 {label}
@@ -69,7 +70,7 @@ export default function Navbar({ dark, toggleTheme }) {
           <a
             href="/resume.pdf"
             download="Mohamed_Sharik_Resume.pdf"
-            className="hidden sm:flex items-center gap-1.5 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-all duration-200 shadow-sm hover:shadow-md hover:-translate-y-0.5"
+            className="hidden sm:flex items-center gap-1.5 px-4 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-100 text-white dark:text-zinc-950 text-xs font-semibold transition-all duration-200 shadow-sm hover:-translate-y-0.5"
           >
             <FiDownload size={14} /> Resume
           </a>
@@ -77,7 +78,7 @@ export default function Navbar({ dark, toggleTheme }) {
             onClick={toggleTheme}
             aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
             whileTap={{ scale: 0.85 }}
-            className="relative p-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors overflow-hidden"
+            className="relative p-2 rounded-lg text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800/60 transition-colors overflow-hidden"
           >
             <AnimatePresence mode="wait" initial={false}>
               <motion.span
@@ -93,7 +94,7 @@ export default function Navbar({ dark, toggleTheme }) {
             </AnimatePresence>
           </motion.button>
           <button
-            className="md:hidden p-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+            className="md:hidden p-2 rounded-lg text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
             onClick={() => setMenuOpen(o => !o)}
             aria-label="Toggle menu"
           >
@@ -109,7 +110,7 @@ export default function Navbar({ dark, toggleTheme }) {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-white dark:bg-gray-950 border-t border-gray-100 dark:border-gray-800"
+            className="md:hidden bg-white dark:bg-[#09090b] border-t border-zinc-200 dark:border-zinc-800"
           >
             <ul className="flex flex-col py-3">
               {NAV_LINKS.map(({ id, label }) => (
@@ -120,10 +121,10 @@ export default function Navbar({ dark, toggleTheme }) {
                     duration={500}
                     offset={-64}
                     onClick={() => setMenuOpen(false)}
-                    className={`block px-6 py-3 text-sm font-medium capitalize cursor-pointer transition-colors hover:text-indigo-500 ${
+                    className={`block px-6 py-3 text-sm font-medium capitalize cursor-pointer transition-colors ${
                       active === id
-                        ? 'text-indigo-500'
-                        : 'text-gray-600 dark:text-gray-300'
+                        ? 'text-zinc-900 dark:text-white font-semibold'
+                        : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
                     }`}
                   >
                     {label}
@@ -134,7 +135,7 @@ export default function Navbar({ dark, toggleTheme }) {
                 <a
                   href="/resume.pdf"
                   download="Mohamed_Sharik_Resume.pdf"
-                  className="flex items-center gap-2 px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold justify-center"
+                  className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 text-sm font-semibold justify-center shadow-sm"
                 >
                   <FiDownload size={14} /> Download Resume
                 </a>
