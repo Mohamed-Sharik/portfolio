@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useScrollLock } from '../hooks/useScrollLock'
 import { useFocusTrap } from '../hooks/useFocusTrap'
+import { trackProjectView, trackProjectLink } from '../hooks/useAnalytics'
 import { FiShoppingCart, FiMonitor, FiUsers, FiSettings, FiX, FiGithub, FiExternalLink, FiBookOpen } from 'react-icons/fi'
 
 const projects = [
@@ -204,6 +205,7 @@ function ProjectModal({ project, onClose }) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackProjectLink(project.title, 'Live Site', project.liveUrl)}
                 className="flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-100 text-white dark:text-zinc-950 shadow-sm hover:shadow-md transition-all"
               >
                 <FiExternalLink size={13} /> Visit Live Site
@@ -213,6 +215,7 @@ function ProjectModal({ project, onClose }) {
                   href={project.adminUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackProjectLink(project.title, 'Admin Portal', project.adminUrl)}
                   className="flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-lg border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-500 transition-all"
                 >
                   <FiExternalLink size={13} /> Admin Portal
@@ -318,7 +321,10 @@ export default function Projects() {
                   {/* CTAs */}
                   <div className="mt-auto flex flex-wrap items-center gap-2 pt-2">
                     <button
-                      onClick={() => setActive(p)}
+                      onClick={() => {
+                        trackProjectView(p.title, p.category)
+                        setActive(p)
+                      }}
                       aria-label={`View ${p.title} case study`}
                       className="text-xs font-semibold flex items-center gap-1.5 px-4 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-100 text-white dark:text-zinc-950 shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5"
                     >
@@ -329,7 +335,10 @@ export default function Projects() {
                         href={p.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        onClick={e => e.stopPropagation()}
+                        onClick={e => {
+                          e.stopPropagation()
+                          trackProjectLink(p.title, 'Live Site', p.liveUrl)
+                        }}
                         className="text-xs font-semibold flex items-center gap-1.5 px-4 py-2 rounded-lg border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-500 transition-all duration-200"
                       >
                         <FiExternalLink size={13} /> Live Site

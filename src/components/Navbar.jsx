@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { HiSun, HiMoon, HiMenu, HiX } from 'react-icons/hi'
 import { FiDownload } from 'react-icons/fi'
 import { useActiveSection } from '../hooks/useActiveSection'
+import { trackResumeDownload, trackThemeChange, trackNavClick } from '../hooks/useAnalytics'
 
 const NAV_LINKS = [
   { id: 'projects', label: 'projects' },
@@ -54,6 +55,7 @@ export default function Navbar({ dark, toggleTheme }) {
                 smooth
                 duration={500}
                 offset={-64}
+                onClick={() => trackNavClick(id)}
                 className={`text-sm font-medium capitalize cursor-pointer transition-colors duration-200 ${
                   active === id
                     ? 'text-zinc-900 dark:text-white font-semibold'
@@ -70,12 +72,16 @@ export default function Navbar({ dark, toggleTheme }) {
           <a
             href="/resume.pdf"
             download="Mohamed_Sharik_Resume.pdf"
+            onClick={() => trackResumeDownload('Navbar')}
             className="hidden sm:flex items-center gap-1.5 px-4 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-100 text-white dark:text-zinc-950 text-xs font-semibold transition-all duration-200 shadow-sm hover:-translate-y-0.5"
           >
             <FiDownload size={14} /> Resume
           </a>
           <motion.button
-            onClick={toggleTheme}
+            onClick={() => {
+              trackThemeChange(dark ? 'light' : 'dark')
+              toggleTheme()
+            }}
             aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
             whileTap={{ scale: 0.85 }}
             className="relative p-2 rounded-lg text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800/60 transition-colors overflow-hidden"
@@ -120,7 +126,10 @@ export default function Navbar({ dark, toggleTheme }) {
                     smooth
                     duration={500}
                     offset={-64}
-                    onClick={() => setMenuOpen(false)}
+                    onClick={() => {
+                      trackNavClick(id)
+                      setMenuOpen(false)
+                    }}
                     className={`block px-6 py-3 text-sm font-medium capitalize cursor-pointer transition-colors ${
                       active === id
                         ? 'text-zinc-900 dark:text-white font-semibold'
@@ -135,6 +144,10 @@ export default function Navbar({ dark, toggleTheme }) {
                 <a
                   href="/resume.pdf"
                   download="Mohamed_Sharik_Resume.pdf"
+                  onClick={() => {
+                    trackResumeDownload('Navbar Mobile')
+                    setMenuOpen(false)
+                  }}
                   className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 text-sm font-semibold justify-center shadow-sm"
                 >
                   <FiDownload size={14} /> Download Resume

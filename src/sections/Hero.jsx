@@ -114,6 +114,7 @@ export default function Hero() {
             <a
               href="mailto:mohamedsharik10@gmail.com"
               aria-label="Email"
+              onClick={() => trackOutboundLink('Email', 'mailto:mohamedsharik10@gmail.com')}
               className="p-2.5 rounded-xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-all duration-200"
             >
               <FiMail size={20} />

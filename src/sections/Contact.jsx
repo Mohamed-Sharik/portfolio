@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 import SectionWrapper from '../components/SectionWrapper'
 import SectionTitle from '../components/SectionTitle'
 import { FiMail, FiPhone, FiLinkedin, FiSend, FiCheckCircle, FiAlertCircle } from 'react-icons/fi'
-import { trackContactFormSubmit } from '../hooks/useAnalytics'
+import { trackContactFormSubmit, trackOutboundLink, trackFormStart } from '../hooks/useAnalytics'
 
 const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID
 const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
@@ -119,6 +119,7 @@ export default function Contact() {
                     href={href}
                     target={href.startsWith('http') ? '_blank' : undefined}
                     rel="noopener noreferrer"
+                    onClick={() => trackOutboundLink(label, href)}
                     className="flex items-center gap-4 p-4 rounded-xl bg-white dark:bg-zinc-900/50 border border-zinc-200/80 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 hover:shadow-sm transition-all duration-200 group"
                   >
                     <div className="w-10 h-10 rounded-xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-200/60 dark:border-zinc-700/60 flex items-center justify-center flex-shrink-0 group-hover:bg-zinc-900 group-hover:text-white dark:group-hover:bg-white dark:group-hover:text-zinc-950 transition-colors duration-200 text-zinc-700 dark:text-zinc-300">
@@ -137,6 +138,7 @@ export default function Contact() {
             <motion.form
               ref={formRef}
               onSubmit={handleSubmit}
+              onFocus={() => trackFormStart('Contact Form')}
               noValidate
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}

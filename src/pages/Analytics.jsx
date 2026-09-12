@@ -79,10 +79,20 @@ function EventRow({ name, count }) {
   const labels = {
     time_spent: { label: 'Section Time Spent', icon: FiClock, color: 'text-purple-400' },
     resume_download: { label: 'Resume Downloaded', icon: FiDownload, color: 'text-emerald-400' },
+    file_download: { label: 'Resume Downloaded (file_download)', icon: FiDownload, color: 'text-emerald-400' },
     contact_form_submitted: { label: 'Contact Form Sent', icon: FiMail, color: 'text-blue-400' },
-    click: { label: 'Outbound Link Click', icon: FiLink, color: 'text-amber-400' },
+    generate_lead: { label: 'Lead Generated (generate_lead)', icon: FiMail, color: 'text-blue-400' },
+    form_started: { label: 'Contact Form Initiated', icon: FiActivity, color: 'text-rose-400' },
+    form_start: { label: 'Contact Form Initiated (form_start)', icon: FiActivity, color: 'text-rose-400' },
+    click: { label: 'Outbound / External Click', icon: FiLink, color: 'text-amber-400' },
+    view_case_study: { label: 'Project Case Study Viewed', icon: FiEye, color: 'text-indigo-400' },
+    select_content: { label: 'Project Selected (select_content)', icon: FiEye, color: 'text-indigo-400' },
+    live_site_click: { label: 'Project Live Site Click', icon: FiLink, color: 'text-cyan-400' },
+    admin_portal_click: { label: 'Project Admin Portal Click', icon: FiLink, color: 'text-sky-400' },
+    theme_toggle: { label: 'Theme Toggled', icon: FiMonitor, color: 'text-yellow-400' },
+    nav_click: { label: 'Navigation Jump', icon: FiActivity, color: 'text-teal-400' },
   }
-  const meta = labels[name] || { label: name, icon: FiActivity, color: 'text-gray-400' }
+  const meta = labels[name] || { label: name.replace(/_/g, ' '), icon: FiActivity, color: 'text-gray-400' }
   const Icon = meta.icon
   return (
     <div className="flex items-center justify-between py-3 border-b border-gray-800/60 last:border-0">
