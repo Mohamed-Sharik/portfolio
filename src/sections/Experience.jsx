@@ -42,6 +42,7 @@ export default function Experience() {
       <div className="container-max">
         <SectionWrapper>
           <SectionTitle
+            index="03"
             label="Experience"
             title="Work History"
             subtitle="Where I've worked and what I've built."
@@ -49,46 +50,46 @@ export default function Experience() {
 
           <div className="relative max-w-3xl mx-auto">
             {/* Timeline line */}
-            <div className="absolute left-3 sm:left-6 top-0 bottom-0 w-px bg-zinc-200 dark:bg-zinc-800 block" />
+            <div className="absolute left-3 sm:left-6 top-0 bottom-0 w-px bg-gradient-to-b from-primary/60 via-ink-900/10 dark:via-paper-100/10 to-transparent" />
 
             <div className="space-y-8">
               {experiences.map((exp, i) => (
                 <motion.div
                   key={exp.company}
-                  initial={{ opacity: 0, x: -20 }}
+                  initial={{ opacity: 0, x: -16 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: i * 0.15, duration: 0.55, ease: 'easeOut' }}
+                  transition={{ delay: i * 0.15, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
                   className="relative pl-8 sm:pl-16"
                 >
                   {/* Timeline dot */}
-                  <div className="absolute left-1 sm:left-3.5 top-6 w-4.5 h-4.5 sm:w-5 sm:h-5 rounded-full border-2 border-zinc-300 dark:border-zinc-700 bg-white dark:bg-[#09090b] flex items-center justify-center">
-                    <div className={`w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full ${exp.current ? 'bg-emerald-500 animate-pulse' : 'bg-zinc-400 dark:bg-zinc-600'}`} />
+                  <div className="absolute left-1 sm:left-3.5 top-6 w-4.5 h-4.5 sm:w-5 sm:h-5 rounded-full border-2 border-ink-900/15 dark:border-paper-100/15 bg-paper-100 dark:bg-ink-900 flex items-center justify-center">
+                    <div className={`w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full ${exp.current ? 'bg-primary' : 'bg-ink-400 dark:bg-paper-300/40'}`} />
                   </div>
 
-                  <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-zinc-900/50 border border-zinc-200/80 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 hover:shadow-xl dark:hover:shadow-zinc-950/60 transition-all duration-300">
+                  <div className="blueprint-frame p-5 sm:p-6 border border-ink-900/10 dark:border-paper-100/10 hover:border-primary/40 transition-all duration-300 text-primary-dark dark:text-primary-light">
                     {/* Header */}
                     <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
                       <div className="flex items-start gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-200/60 dark:border-zinc-700/60 flex items-center justify-center flex-shrink-0 text-zinc-700 dark:text-zinc-300">
-                          <FiBriefcase size={18} />
+                        <div className="w-10 h-10 border border-ink-900/10 dark:border-paper-100/10 flex items-center justify-center flex-shrink-0 text-ink-700 dark:text-paper-200">
+                          <FiBriefcase size={16} />
                         </div>
                         <div>
-                          <h3 className="font-bold text-zinc-900 dark:text-white text-base">{exp.role}</h3>
-                          <p className="text-zinc-600 dark:text-zinc-400 font-medium text-sm">{exp.company}</p>
+                          <h3 className="font-display font-medium text-ink-900 dark:text-paper-100 text-base">{exp.role}</h3>
+                          <p className="text-ink-600 dark:text-paper-300/80 text-sm">{exp.company}</p>
                         </div>
                       </div>
                       <div className="flex flex-col items-end gap-1">
-                        <span className="flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400">
+                        <span className="flex items-center gap-1.5 text-xs font-mono text-ink-500 dark:text-paper-300/50">
                           <FiCalendar size={12} />
                           {exp.duration}
                         </span>
-                        <span className={`text-xs font-medium px-2.5 py-0.5 rounded-full ${
+                        <span className={`text-xs font-mono px-2 py-0.5 ${
                           exp.current
-                            ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800/40'
-                            : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400'
+                            ? 'text-primary-dark dark:text-primary-light border border-primary/30'
+                            : 'text-ink-500 dark:text-paper-300/50'
                         }`}>
-                          {exp.current ? '● Active' : exp.type}
+                          {exp.current ? '● active' : exp.type}
                         </span>
                       </div>
                     </div>
@@ -96,22 +97,17 @@ export default function Experience() {
                     {/* Responsibilities */}
                     <ul className="space-y-1.5 mb-4">
                       {exp.responsibilities.map(r => (
-                        <li key={r} className="flex items-start gap-2 text-sm text-zinc-600 dark:text-zinc-300">
-                          <span className="mt-2 w-1.5 h-1.5 rounded-full bg-zinc-400 dark:bg-zinc-600 flex-shrink-0" />
+                        <li key={r} className="flex items-start gap-2 text-sm text-ink-600 dark:text-paper-300/80">
+                          <span className="mt-2 w-1 h-1 rounded-full bg-ink-400 dark:bg-paper-300/40 flex-shrink-0" />
                           {r}
                         </li>
                       ))}
                     </ul>
 
                     {/* Tech tags */}
-                    <div className="flex flex-wrap gap-1.5 pt-3 border-t border-zinc-100 dark:border-zinc-800">
-                      {exp.tech.map(t => (
-                        <span
-                          key={t}
-                          className="px-2.5 py-0.5 text-xs font-medium rounded-md bg-zinc-100 dark:bg-zinc-800/70 text-zinc-600 dark:text-zinc-300 border border-zinc-200/60 dark:border-zinc-700/40"
-                        >
-                          {t}
-                        </span>
+                    <div className="flex flex-wrap gap-x-3 gap-y-1 pt-3 border-t border-ink-900/[0.06] dark:border-paper-100/[0.06] font-mono text-[11px] text-ink-500 dark:text-paper-300/50">
+                      {exp.tech.map((t, idx) => (
+                        <span key={t}>{t}{idx < exp.tech.length - 1 && <span className="text-ink-300 dark:text-paper-100/15 ml-3">/</span>}</span>
                       ))}
                     </div>
                   </div>

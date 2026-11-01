@@ -89,17 +89,18 @@ export default function Contact() {
   }
 
   const fieldClass = (name) =>
-    `w-full px-4 py-2.5 rounded-xl text-sm bg-zinc-50 dark:bg-zinc-900 border ${
+    `w-full px-4 py-2.5 text-sm bg-transparent border ${
       errors[name] && touched[name]
         ? 'border-red-400 dark:border-red-500 focus:ring-red-400/20'
-        : 'border-zinc-200 dark:border-zinc-800 focus:border-zinc-400 dark:focus:border-zinc-600 focus:ring-zinc-500/10'
-    } text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:ring-2 transition-all`
+        : 'border-ink-900/15 dark:border-paper-100/15 focus:border-primary/50 focus:ring-primary/15'
+    } text-ink-900 dark:text-paper-100 placeholder-ink-400 dark:placeholder-paper-300/40 focus:outline-none focus:ring-2 transition-all`
 
   return (
-    <section id="contact" className="section-padding bg-zinc-50/50 dark:bg-zinc-950/40 border-t border-zinc-200/60 dark:border-zinc-800/60">
+    <section id="contact" className="section-padding bg-ink-900/[0.015] dark:bg-paper-100/[0.015] border-t border-ink-900/[0.06] dark:border-paper-100/[0.06]">
       <div className="container-max">
         <SectionWrapper>
           <SectionTitle
+            index="06"
             label="Contact"
             title="Let's Work Together"
             subtitle="Open to full-time roles, freelance projects, and interesting collaborations."
@@ -108,7 +109,7 @@ export default function Contact() {
           <div className="grid lg:grid-cols-2 gap-10 max-w-5xl mx-auto">
             {/* Contact info */}
             <div className="space-y-6">
-              <p className="text-zinc-600 dark:text-zinc-300 leading-relaxed">
+              <p className="text-ink-600 dark:text-paper-200/90 leading-relaxed">
                 Whether you have a role in mind, a project to discuss, or just want to connect —
                 my inbox is always open. I'll get back to you within 24 hours.
               </p>
@@ -120,14 +121,14 @@ export default function Contact() {
                     target={href.startsWith('http') ? '_blank' : undefined}
                     rel="noopener noreferrer"
                     onClick={() => trackOutboundLink(label, href)}
-                    className="flex items-center gap-4 p-4 rounded-xl bg-white dark:bg-zinc-900/50 border border-zinc-200/80 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 hover:shadow-sm transition-all duration-200 group"
+                    className="flex items-center gap-4 p-4 border border-ink-900/10 dark:border-paper-100/10 hover:border-primary/40 transition-all duration-200 group"
                   >
-                    <div className="w-10 h-10 rounded-xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-200/60 dark:border-zinc-700/60 flex items-center justify-center flex-shrink-0 group-hover:bg-zinc-900 group-hover:text-white dark:group-hover:bg-white dark:group-hover:text-zinc-950 transition-colors duration-200 text-zinc-700 dark:text-zinc-300">
-                      <Icon size={18} />
+                    <div className="w-10 h-10 border border-ink-900/10 dark:border-paper-100/10 flex items-center justify-center flex-shrink-0 group-hover:border-primary/50 transition-colors duration-200 text-ink-700 dark:text-paper-200">
+                      <Icon size={17} />
                     </div>
                     <div>
-                      <p className="text-xs text-zinc-400 dark:text-zinc-500">{label}</p>
-                      <p className="text-sm font-medium text-zinc-800 dark:text-zinc-200">{value}</p>
+                      <p className="annotation">{label}</p>
+                      <p className="text-sm font-medium text-ink-800 dark:text-paper-200 mt-0.5">{value}</p>
                     </div>
                   </a>
                 ))}
@@ -140,15 +141,15 @@ export default function Contact() {
               onSubmit={handleSubmit}
               onFocus={() => trackFormStart('Contact Form')}
               noValidate
-              initial={{ opacity: 0, x: 30 }}
+              initial={{ opacity: 0, x: 24 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.55, ease: 'easeOut' }}
-              className="space-y-4 p-6 rounded-2xl bg-white dark:bg-zinc-900/50 border border-zinc-200/80 dark:border-zinc-800 shadow-sm"
+              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+              className="space-y-4 p-6 border border-ink-900/10 dark:border-paper-100/10"
             >
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="contact-name" className="block text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-1.5">
+                  <label htmlFor="contact-name" className="block annotation mb-1.5">
                     Name <span className="text-red-400">*</span>
                   </label>
                   <input
@@ -170,7 +171,7 @@ export default function Contact() {
                   )}
                 </div>
                 <div>
-                  <label htmlFor="contact-email" className="block text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-1.5">
+                  <label htmlFor="contact-email" className="block annotation mb-1.5">
                     Email <span className="text-red-400">*</span>
                   </label>
                   <input
@@ -194,7 +195,7 @@ export default function Contact() {
               </div>
 
               <div>
-                <label htmlFor="contact-message" className="block text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-1.5">
+                <label htmlFor="contact-message" className="block annotation mb-1.5">
                   Message <span className="text-red-400">*</span>
                 </label>
                 <textarea
@@ -219,10 +220,10 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={status === 'loading'}
-                className="w-full flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-100 disabled:opacity-60 disabled:cursor-not-allowed text-white dark:text-zinc-950 font-semibold text-sm transition-all duration-200 shadow-sm hover:-translate-y-0.5"
+                className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-ink-900 dark:bg-primary hover:bg-primary dark:hover:bg-primary-light disabled:opacity-60 disabled:cursor-not-allowed text-paper-50 dark:text-ink-950 font-medium text-sm transition-all duration-200"
               >
                 {status === 'loading' ? (
-                  <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                  <span className="w-4 h-4 border-2 border-paper-50/30 border-t-paper-50 rounded-full animate-spin" />
                 ) : (
                   <FiSend size={15} />
                 )}

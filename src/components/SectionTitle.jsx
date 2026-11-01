@@ -1,14 +1,19 @@
-export default function SectionTitle({ label, title, subtitle }) {
+export default function SectionTitle({ label, index, title, subtitle, align = 'center' }) {
+  const isCenter = align === 'center'
   return (
-    <div className="text-center mb-14">
-      <span className="text-xs font-semibold tracking-widest uppercase text-zinc-500 dark:text-zinc-400">
-        {label}
-      </span>
-      <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold text-zinc-900 dark:text-white">
+    <div className={`mb-16 ${isCenter ? 'text-center' : 'text-left'}`}>
+      <div className={`flex items-center gap-3 mb-4 ${isCenter ? 'justify-center' : ''}`}>
+        {index && (
+          <span className="font-mono text-xs text-primary-dark dark:text-primary-light tabular">{index}</span>
+        )}
+        <span className="w-8 h-px bg-primary/50" />
+        <span className="annotation">{label}</span>
+      </div>
+      <h2 className="font-display text-4xl sm:text-5xl font-medium text-ink-900 dark:text-paper-100 tracking-tight leading-[1.1]">
         {title}
       </h2>
       {subtitle && (
-        <p className="mt-3 text-zinc-600 dark:text-zinc-400 max-w-xl mx-auto text-sm sm:text-base">
+        <p className={`mt-4 text-ink-500 dark:text-paper-300/70 text-sm sm:text-base ${isCenter ? 'max-w-xl mx-auto' : 'max-w-xl'}`}>
           {subtitle}
         </p>
       )}

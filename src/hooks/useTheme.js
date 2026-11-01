@@ -9,7 +9,7 @@ export function useTheme() {
 
   useEffect(() => {
     const root = document.documentElement
-    const themeColor = dark ? '#030712' : '#ffffff'
+    const themeColor = dark ? '#0d1117' : '#f7f4ee'
     if (dark) {
       root.classList.add('dark')
       localStorage.setItem('theme', 'dark')

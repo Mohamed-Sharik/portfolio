@@ -39,28 +39,28 @@ export default function Testimonials() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1, duration: 0.5 }}
-                className="p-6 rounded-2xl bg-white dark:bg-zinc-900/50 border border-zinc-200/80 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 hover:shadow-xl dark:hover:shadow-zinc-950/60 transition-all duration-300"
+                className="p-6 border border-ink-900/10 dark:border-paper-100/10 hover:border-primary/40 transition-all duration-300"
               >
                 {/* Rating */}
                 <div className="flex gap-0.5 mb-3">
                   {[...Array(t.rating)].map((_, i) => (
-                    <FiStar key={i} size={14} className="fill-amber-400 text-amber-400" />
+                    <FiStar key={i} size={13} className="fill-primary text-primary" />
                   ))}
                 </div>
 
                 {/* Quote */}
-                <p className="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed mb-4 italic">
+                <p className="text-sm text-ink-600 dark:text-paper-300/80 leading-relaxed mb-4 font-display-italic text-base">
                   "{t.text}"
                 </p>
 
                 {/* Author */}
-                <div className="flex items-center gap-3 pt-3 border-t border-zinc-100 dark:border-zinc-800">
-                  <div className="w-10 h-10 rounded-full bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 flex items-center justify-center text-zinc-800 dark:text-zinc-200 font-bold text-xs">
+                <div className="flex items-center gap-3 pt-3 border-t border-ink-900/[0.06] dark:border-paper-100/[0.06]">
+                  <div className="w-9 h-9 border border-ink-900/10 dark:border-paper-100/10 flex items-center justify-center text-ink-700 dark:text-paper-200 font-mono font-medium text-xs">
                     {t.avatar}
                   </div>
                   <div>
-                    <p className="font-semibold text-zinc-900 dark:text-white text-sm">{t.name}</p>
-                    <p className="text-xs text-zinc-500 dark:text-zinc-400">{t.role}</p>
+                    <p className="font-medium text-ink-900 dark:text-paper-100 text-sm">{t.name}</p>
+                    <p className="text-xs text-ink-500 dark:text-paper-300/50">{t.role}</p>
                   </div>
                 </div>
               </motion.div>
@@ -71,10 +71,10 @@ export default function Testimonials() {
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            className="text-center text-xs text-zinc-400 dark:text-zinc-500 mt-6"
+            className="text-center text-xs text-ink-400 dark:text-paper-300/40 mt-6"
           >
             Want to add your testimonial?{' '}
-            <a href="https://www.linkedin.com/in/mohamed-sharik" target="_blank" rel="noopener noreferrer" className="text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white underline transition-colors">
+            <a href="https://www.linkedin.com/in/mohamed-sharik" target="_blank" rel="noopener noreferrer" className="text-primary-dark dark:text-primary-light hover:underline transition-colors">
               Connect on LinkedIn
             </a>
           </motion.p>
