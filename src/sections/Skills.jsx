@@ -1,114 +1,162 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import SectionWrapper from '../components/SectionWrapper'
 import SectionTitle from '../components/SectionTitle'
+import { skillDomains } from '../data/skills'
 import {
-  SiHtml5, SiCss, SiJavascript, SiTypescript, SiReact,
-  SiBootstrap, SiTailwindcss, SiNodedotjs, SiExpress,
-  SiDotnet, SiMysql, SiMariadb,
-  SiLinux, SiRedis, SiGit,
+  SiReact,
+  SiTypescript,
+  SiJavascript,
+  SiDotnet,
+  SiNodedotjs,
+  SiExpress,
+  SiPrisma,
+  SiTailwindcss,
+  SiBootstrap,
+  SiHtml5,
+  SiMysql,
+  SiMariadb,
+  SiRedis,
+  SiLinux,
+  SiGit,
+  SiPostman,
 } from 'react-icons/si'
-import { FiServer, FiDatabase, FiCloud, FiMonitor } from 'react-icons/fi'
+import { FiServer, FiDatabase, FiLayout, FiCloud, FiShield } from 'react-icons/fi'
 
-const categories = [
-  {
-    title: 'Frontend',
-    n: '01',
-    skills: [
-      { name: 'HTML5', icon: SiHtml5 },
-      { name: 'CSS3', icon: SiCss },
-      { name: 'JavaScript', icon: SiJavascript },
-      { name: 'TypeScript', icon: SiTypescript },
-      { name: 'React.js', icon: SiReact },
-      { name: 'Bootstrap', icon: SiBootstrap },
-      { name: 'Tailwind CSS', icon: SiTailwindcss },
-    ],
-  },
-  {
-    title: 'Backend',
-    n: '02',
-    skills: [
-      { name: 'Node.js', icon: SiNodedotjs },
-      { name: 'Express.js', icon: SiExpress },
-      { name: 'C# / .NET Core', icon: SiDotnet },
-      { name: 'Entity Framework', icon: FiServer },
-      { name: 'ADO.NET', icon: FiServer },
-      { name: 'MVC', icon: FiServer },
-    ],
-  },
-  {
-    title: 'Database',
-    n: '03',
-    skills: [
-      { name: 'MS SQL Server', icon: FiDatabase },
-      { name: 'MySQL', icon: SiMysql },
-      { name: 'MariaDB', icon: SiMariadb },
-    ],
-  },
-  {
-    title: 'Tools & Cloud',
-    n: '04',
-    skills: [
-      { name: 'VS Code', icon: FiMonitor },
-      { name: 'Visual Studio', icon: FiMonitor },
-      { name: 'Azure Services', icon: FiCloud },
-      { name: 'Redis', icon: SiRedis },
-      { name: 'Linux / CLI', icon: SiLinux },
-      { name: 'Git', icon: SiGit },
-      { name: 'IIS', icon: FiServer },
-    ],
-  },
-]
+const ICONS = {
+  SiReact,
+  SiTypescript,
+  SiJavascript,
+  SiDotnet,
+  SiNodedotjs,
+  SiExpress,
+  SiPrisma,
+  SiTailwindcss,
+  SiBootstrap,
+  SiHtml5,
+  SiMysql,
+  SiMariadb,
+  SiRedis,
+  SiLinux,
+  SiGit,
+  SiPostman,
+  FiServer,
+  FiDatabase,
+  FiLayout,
+  FiCloud,
+  FiShield,
+}
 
-const cardVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: i => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: i * 0.1, duration: 0.6, ease: [0.16, 1, 0.3, 1] },
-  }),
+const DOMAIN_ICONS = {
+  backend: FiServer,
+  database: FiDatabase,
+  frontend: FiLayout,
+  'cloud-devops': FiCloud,
+}
+
+function SkillPill({ skill }) {
+  const [hovered, setHovered] = useState(false)
+  const IconComponent = ICONS[skill.iconKey] || FiServer
+
+  return (
+    <motion.div
+      whileHover={{ y: -3, scale: 1.02 }}
+      whileTap={{ scale: 0.98 }}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      className="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-mono transition-all duration-200 cursor-default select-none border bg-white dark:bg-surface-900 shadow-2xs hover:shadow-sm"
+      style={{
+        borderColor: hovered ? skill.brandColor : undefined,
+        backgroundColor: hovered ? `${skill.brandColor}12` : undefined,
+      }}
+    >
+      <IconComponent
+        size={14}
+        className="transition-colors duration-200 flex-shrink-0"
+        style={{
+          color: hovered ? skill.brandColor : undefined,
+        }}
+      />
+      <span
+        className="font-medium transition-colors duration-200"
+        style={{
+          color: hovered ? skill.brandColor : undefined,
+        }}
+      >
+        {skill.name}
+      </span>
+      {skill.primary && (
+        <span
+          className="w-1.5 h-1.5 rounded-full transition-colors duration-200"
+          style={{
+            backgroundColor: skill.brandColor,
+          }}
+        />
+      )}
+    </motion.div>
+  )
 }
 
 export default function Skills() {
   return (
-    <section id="skills" className="section-padding">
+    <section id="skills" className="section-padding bg-slate-50/50 dark:bg-surface-950">
       <div className="container-max">
         <SectionWrapper>
           <SectionTitle
-            index="04"
-            label="Skills"
-            title="My Technical Stack"
-            subtitle="Technologies I work with to build full-stack applications from the ground up."
+            index="03"
+            label="Technical Competencies"
+            title="Full-Stack Technical Stack"
+            subtitle="Technologies, frameworks, and architecture patterns applied daily across production systems and high-throughput databases."
           />
 
-          <div className="grid sm:grid-cols-2 gap-6">
-            {categories.map((cat, ci) => (
-              <motion.div
-                key={cat.title}
-                custom={ci}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                variants={cardVariants}
-                className="blueprint-frame p-6 border border-ink-900/10 dark:border-paper-100/10 hover:border-primary/40 transition-all duration-300 text-primary-dark dark:text-primary-light"
-              >
-                <div className="flex items-center gap-2 mb-4">
-                  <span className="font-mono text-[10px] text-ink-400 dark:text-paper-300/40 tabular">{cat.n}</span>
-                  <h3 className="annotation">{cat.title}</h3>
-                </div>
-                <div className="flex flex-wrap gap-2.5">
-                  {cat.skills.map(({ name, icon: Icon }) => (
-                    <motion.div
-                      key={name}
-                      whileHover={{ y: -2 }}
-                      className="flex items-center gap-1.5 px-3 py-1.5 border border-ink-900/10 dark:border-paper-100/10 cursor-default hover:border-primary/50 transition-colors"
-                    >
-                      <Icon size={14} className="text-ink-700 dark:text-paper-200" />
-                      <span className="text-xs font-medium text-ink-700 dark:text-paper-200">{name}</span>
-                    </motion.div>
-                  ))}
-                </div>
-              </motion.div>
-            ))}
+          <div className="grid md:grid-cols-2 gap-6">
+            {skillDomains.map((domain, idx) => {
+              const DomainIcon = DOMAIN_ICONS[domain.id] || FiServer
+
+              return (
+                <motion.div
+                  key={domain.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: idx * 0.1, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                  className="card-surface p-6 sm:p-7 hover:border-slate-400/80 dark:hover:border-slate-700 hover:shadow-lg transition-all duration-300 flex flex-col justify-between group"
+                >
+                  <div>
+                    {/* Domain Header */}
+                    <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-slate-200/80 dark:border-slate-800">
+                      <div className="flex items-center gap-3">
+                        <div className="w-9 h-9 rounded-lg bg-slate-100 dark:bg-surface-800 group-hover:bg-primary/10 group-hover:text-primary transition-colors flex items-center justify-center text-slate-700 dark:text-slate-300">
+                          <DomainIcon size={17} />
+                        </div>
+                        <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
+                          {domain.title}
+                        </h3>
+                      </div>
+                      <span className="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-surface-850 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-750">
+                        {domain.badge}
+                      </span>
+                    </div>
+
+                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-5 leading-relaxed">
+                      {domain.description}
+                    </p>
+
+                    {/* Skill Tags with Authentic Hover Colors */}
+                    <div className="flex flex-wrap gap-2">
+                      {domain.skills.map(s => (
+                        <SkillPill key={s.name} skill={s} />
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="mt-6 pt-3.5 border-t border-slate-200/70 dark:border-slate-800 text-[11px] font-mono text-slate-400 dark:text-slate-500 flex items-center justify-between">
+                    <span>{domain.skills.length} Technical Proficiencies</span>
+                    <span className="text-primary dark:text-primary-light font-semibold">Hover to illuminate stack</span>
+                  </div>
+                </motion.div>
+              )
+            })}
           </div>
         </SectionWrapper>
       </div>

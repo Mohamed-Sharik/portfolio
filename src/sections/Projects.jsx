@@ -1,328 +1,325 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { useScrollLock } from '../hooks/useScrollLock'
-import { useFocusTrap } from '../hooks/useFocusTrap'
-import { trackProjectView, trackProjectLink } from '../hooks/useAnalytics'
 import SectionTitle from '../components/SectionTitle'
-import { FiShoppingCart, FiMonitor, FiUsers, FiSettings, FiX, FiGithub, FiExternalLink, FiBookOpen, FiArrowUpRight } from 'react-icons/fi'
+import { projects } from '../data/projects'
+import {
+  FiExternalLink,
+  FiServer,
+  FiDatabase,
+  FiCpu,
+  FiCheckCircle,
+  FiChevronDown,
+  FiChevronUp,
+  FiLayers,
+  FiArrowUpRight,
+  FiShield,
+} from 'react-icons/fi'
+import { trackProjectView, trackProjectLink } from '../hooks/useAnalytics'
 
-const projects = [
-  {
-    icon: FiBookOpen,
-    title: 'Darul Quran MPM — Madrasa Platform',
-    category: 'Freelance • Live',
-    featured: true,
-    freelance: true,
-    liveUrl: 'https://darulquranmpm.com',
-    metrics: 'Live in production • Public site + Admin portal',
-    problem: 'An Islamic education center (madrasa / maktab) needed a professional online presence along with an admin system to manage its content and day-to-day records digitally — replacing manual, offline processes.',
-    solution: 'Independently designed and built a complete two-part web platform end to end as a freelance project: a public-facing website for the institution and a separate secured admin portal to manage its data and content.',
-    contributions: [
-      'Built the public website for the education center from the ground up',
-      'Developed a separate secured admin portal to manage records and content',
-      'Designed responsive, mobile-first layouts across both portals',
-      'Handled deployment, domain and subdomain setup for production',
-    ],
-    impact: 'Gave the institution a credible online presence and a self-service admin system, moving its operations from manual processes to a managed digital platform.',
-    tech: ['React', 'Node.js', 'Express.js', 'Prisma', 'MySQL', 'Tailwind CSS'],
-  },
-  {
-    icon: FiShoppingCart,
-    title: 'E-Commerce Platform',
-    category: 'Full Stack Web Application',
-    metrics: 'Product catalog • Cart & checkout • Admin dashboard',
-    problem: 'Business needed a scalable online store with real-time inventory, order management, and a seamless checkout experience.',
-    solution: 'Built a full-stack e-commerce system with a React frontend, .NET Core REST API backend, and MSSQL database — supporting product catalog, cart, orders, and admin dashboard.',
-    contributions: [
-      'Designed and built RESTful APIs for products, orders, and user management',
-      'Implemented cart and checkout flow with real-time stock validation',
-      'Integrated Azure Blob Storage for product image management',
-      'Built responsive admin dashboard for inventory and order tracking',
-    ],
-    impact: 'Gave the business a reliable online sales channel with streamlined, less error-prone order fulfillment.',
-    tech: ['React', 'TypeScript', '.NET Core', 'MSSQL', 'Azure Blob Storage', 'Tailwind CSS'],
-  },
-  {
-    icon: FiMonitor,
-    title: 'Retail & F&B POS Systems',
-    category: 'Business Operations Software',
-    metrics: '70+ outlet café chain • jewellery retail (Madurai & Kerala)',
-    problem: 'High-volume retail and food-service businesses need fast, reliable point-of-sale systems for billing, inventory, and daily sales reporting across many outlets.',
-    solution: 'Worked across two production POS products — extending and maintaining the system powering a well-known South Indian café chain with 70+ outlets, and building a jewellery-retail POS deployed for clients in Madurai and Kerala.',
-    contributions: [
-      'Maintain and extend POS features for a 70+ outlet national café chain',
-      'Built a jewellery-retail POS from the ground up, live with clients in Madurai & Kerala',
-      'Developed billing, inventory and discount management with barcode support',
-      'Optimized SQL queries for fast, responsive transaction processing',
-    ],
-    impact: 'Reliable billing at scale across dozens of outlets, with faster checkout and accurate daily sales reporting.',
-    tech: ['React', '.NET Core', 'ADO.NET', 'MSSQL', 'Entity Framework', 'Bootstrap'],
-  },
-  {
-    icon: FiUsers,
-    title: 'HRMS WhatsApp Onboarding',
-    category: 'Middleware Integration',
-    metrics: 'Automated onboarding • WhatsApp-driven',
-    problem: 'HR team needed to onboard new employees digitally via WhatsApp — collecting documents, forms, and approvals without manual intervention.',
-    solution: 'Built a middleware service bridging the WhatsApp Business API with the HRMS backend, automating the entire onboarding workflow through conversational flows.',
-    contributions: [
-      'Designed and implemented WhatsApp webhook integration with Node.js',
-      'Built state-machine-based conversation flow engine for onboarding steps',
-      'Integrated Azure Service Bus for reliable async message processing',
-      'Connected middleware to HRMS database for real-time employee record creation',
-    ],
-    impact: 'Sharply reduced manual HR data entry and shortened onboarding turnaround through end-to-end automation.',
-    tech: ['Node.js', 'Express.js', 'Azure Service Bus', 'WhatsApp API', 'MySQL', 'Azure Key Vault'],
-  },
-  {
-    icon: FiSettings,
-    title: 'Backend Automation Service',
-    category: 'Windows Service / Scheduled Jobs',
-    metrics: 'Scheduled jobs • Retry & dead-letter handling • 24/7 operation',
-    problem: 'Business processes required automated background tasks — data sync, report generation, and third-party API polling — without manual triggers.',
-    solution: 'Developed a robust Windows Service using .NET that runs scheduled background jobs, handles retries, logs failures, and integrates with Azure services.',
-    contributions: [
-      'Built configurable Windows Service with .NET BackgroundService',
-      'Implemented retry logic and dead-letter handling for failed jobs',
-      'Integrated Azure Redis Cache for job state management',
-      'Set up structured logging and alerting for production monitoring',
-    ],
-    impact: 'Automated recurring workflows, removing repetitive manual work and improving reliability of background processing.',
-    tech: ['.NET Core', 'C#', 'Azure Redis', 'Azure Service Bus', 'MSSQL', 'Windows Service'],
-  },
-]
+const FILTERS = ['All Systems', 'POS & Retail', 'Cloud & Middleware', 'Full-Stack Web']
 
-function ProjectModal({ project, onClose }) {
-  const Icon = project.icon
+function SpotlightCard({ project, index }) {
+  const [expanded, setExpanded] = useState(false)
 
-  useScrollLock()
-  const dialogRef = useFocusTrap(onClose)
-
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink-950/70 backdrop-blur-sm"
-      onClick={onClose}
-    >
-      <motion.div
-        ref={dialogRef}
-        role="dialog"
-        aria-modal="true"
-        aria-label={`${project.title} case study`}
-        tabIndex={-1}
-        initial={{ opacity: 0, scale: 0.97, y: 16 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.97, y: 16 }}
-        transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-        onClick={e => e.stopPropagation()}
-        className="w-full max-w-2xl max-h-[90vh] flex flex-col bg-paper-50 dark:bg-ink-850 border border-ink-900/10 dark:border-paper-100/10 shadow-2xl overflow-hidden focus:outline-none"
-      >
-        <div className="p-6 border-b border-ink-900/10 dark:border-paper-100/10 flex-shrink-0">
-          <div className="flex items-start justify-between gap-4">
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 border border-primary/40 flex items-center justify-center flex-shrink-0 text-primary-dark dark:text-primary-light">
-                <Icon size={20} />
-              </div>
-              <div>
-                <span className="annotation">{project.category}</span>
-                <h3 className="text-xl font-display font-medium text-ink-900 dark:text-paper-100 mt-1">{project.title}</h3>
-              </div>
-            </div>
-            <button
-              onClick={onClose}
-              aria-label="Close case study"
-              className="p-2 text-ink-500 hover:text-ink-900 dark:text-paper-300/60 dark:hover:text-paper-100 hover:bg-ink-900/5 dark:hover:bg-paper-100/5 transition-colors focus-visible:ring-1 focus-visible:ring-primary flex-shrink-0"
-            >
-              <FiX size={18} />
-            </button>
-          </div>
-        </div>
-
-        <div className="p-6 space-y-6 overflow-y-auto">
-          <div>
-            <p className="annotation mb-2">The Problem</p>
-            <p className="text-ink-700 dark:text-paper-200/90 leading-relaxed text-sm sm:text-base">{project.problem}</p>
-          </div>
-
-          <div>
-            <p className="annotation mb-2">What I Built</p>
-            <p className="text-ink-700 dark:text-paper-200/90 leading-relaxed text-sm sm:text-base">{project.solution}</p>
-          </div>
-
-          <div>
-            <p className="annotation mb-3">Key Contributions</p>
-            <ul className="space-y-2">
-              {project.contributions.map(c => (
-                <li key={c} className="flex items-start gap-3 text-sm text-ink-700 dark:text-paper-200/90">
-                  <span className="mt-1.5 w-1 h-1 rounded-full bg-primary flex-shrink-0" />
-                  {c}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="p-4 border-l-2 border-primary bg-ink-900/[0.02] dark:bg-paper-100/[0.03]">
-            <p className="annotation mb-1.5">Impact</p>
-            <p className="text-sm text-ink-700 dark:text-paper-200/90 leading-relaxed">{project.impact}</p>
-          </div>
-
-          <div>
-            <p className="annotation mb-3">Tech Stack</p>
-            <div className="flex flex-wrap gap-2">
-              {project.tech.map(t => (
-                <span key={t} className="px-3 py-1 text-xs font-mono text-ink-600 dark:text-paper-300/80 border border-ink-900/10 dark:border-paper-100/10">{t}</span>
-              ))}
-            </div>
-          </div>
-
-          {project.liveUrl ? (
-            <div className="flex flex-wrap gap-3 pt-2 border-t border-ink-900/10 dark:border-paper-100/10">
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackProjectLink(project.title, 'Live Site', project.liveUrl)}
-                className="flex items-center gap-1.5 text-xs font-medium px-4 py-2 bg-ink-900 dark:bg-primary text-paper-50 dark:text-ink-950 hover:bg-primary dark:hover:bg-primary-light transition-all"
-              >
-                <FiExternalLink size={13} /> Visit Live Site
-              </a>
-              {project.adminUrl && (
-                <a
-                  href={project.adminUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackProjectLink(project.title, 'Admin Portal', project.adminUrl)}
-                  className="flex items-center gap-1.5 text-xs font-medium px-4 py-2 border border-ink-900/15 dark:border-paper-100/15 text-ink-700 dark:text-paper-300 hover:border-primary/60 transition-all"
-                >
-                  <FiExternalLink size={13} /> Admin Portal
-                </a>
-              )}
-            </div>
-          ) : (
-            <div className="flex gap-3 pt-2 border-t border-ink-900/10 dark:border-paper-100/10">
-              <span className="flex items-center gap-1.5 text-xs text-ink-400 dark:text-paper-300/40 cursor-not-allowed">
-                <FiGithub size={13} /> Private Repo
-              </span>
-              <span className="flex items-center gap-1.5 text-xs text-ink-400 dark:text-paper-300/40 cursor-not-allowed">
-                <FiExternalLink size={13} /> Internal System
-              </span>
-            </div>
-          )}
-        </div>
-      </motion.div>
-    </motion.div>
-  )
-}
-
-function ProjectCard({ p, i, onOpen, featured }) {
-  const Icon = p.icon
-  const num = String(i + 1).padStart(2, '0')
+  const toggleExpand = () => {
+    if (!expanded) {
+      trackProjectView(project.title, project.category)
+    }
+    setExpanded(prev => !prev)
+  }
 
   return (
     <motion.article
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ delay: i * 0.07, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-      onClick={() => onOpen(p)}
-      className={`blueprint-frame group relative border border-ink-900/10 dark:border-paper-100/10 bg-white dark:bg-ink-850/40 hover:border-primary/40 transition-all duration-300 cursor-pointer text-primary-dark dark:text-primary-light ${
-        featured ? 'lg:col-span-2 p-7 lg:p-9' : 'p-6'
-      } flex flex-col gap-4`}
+      transition={{ delay: index * 0.1, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+      whileHover={{ y: -3 }}
+      className="card-surface p-6 sm:p-8 hover:border-slate-400/80 dark:hover:border-slate-650 hover:shadow-lg transition-all duration-300 group"
     >
-      <div className="flex items-start gap-4">
-        <div className="w-10 h-10 border border-ink-900/10 dark:border-paper-100/10 flex items-center justify-center flex-shrink-0 text-ink-700 dark:text-paper-200 group-hover:border-primary/50 group-hover:text-primary-dark dark:group-hover:text-primary-light transition-colors duration-200">
-          <Icon size={17} />
+      {/* Header Meta */}
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200/80 dark:border-slate-800">
+        <div className="flex items-center gap-2.5">
+          <span className="font-mono text-xs font-bold text-primary dark:text-primary-light bg-primary/10 px-2 py-0.5 rounded">
+            SYS 0{index + 1}
+          </span>
+          <span className="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-600" />
+          <span className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            {project.category}
+          </span>
         </div>
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2">
-            <span className="font-mono text-[10px] text-ink-400 dark:text-paper-300/40 tabular">{num}</span>
-            <span className="annotation">{p.category}</span>
+
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60 shadow-2xs">
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+          {project.scaleMetric}
+        </span>
+      </div>
+
+      {/* Title & Overview */}
+      <div className="mt-5 space-y-3">
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100 tracking-tight group-hover:text-primary dark:group-hover:text-primary-light transition-colors duration-200">
+            {project.title}
+          </h3>
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackProjectLink(project.title, 'Live URL', project.liveUrl)}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-primary dark:hover:bg-slate-200 transition-all duration-150 shadow-xs active:scale-[0.98]"
+            >
+              <span>Visit Live Platform</span>
+              <FiArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            </a>
+          )}
+        </div>
+        <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+          {project.overview}
+        </p>
+      </div>
+
+      {/* The Problem & Architecture Breakdown */}
+      <div className="mt-5 p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-surface-850 border border-slate-200/80 dark:border-slate-800 space-y-4">
+        <div>
+          <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400 dark:text-slate-500 font-bold mb-1.5 flex items-center gap-1.5">
+            <FiShield size={13} className="text-amber-500" />
+            <span>The Production Problem</span>
           </div>
-          <h3 className={`font-display font-medium text-ink-900 dark:text-paper-100 leading-tight mt-1.5 ${featured ? 'text-xl lg:text-2xl' : 'text-lg'}`}>{p.title}</h3>
-          <p className="text-xs text-ink-500 dark:text-paper-300/60 mt-1.5">{p.metrics}</p>
+          <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            {project.problem}
+          </p>
         </div>
-        <FiArrowUpRight className="text-ink-300 dark:text-paper-100/20 group-hover:text-primary-dark dark:group-hover:text-primary-light group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0" size={18} />
-      </div>
 
-      <p className={`text-sm text-ink-600 dark:text-paper-300/80 leading-relaxed ${featured ? 'line-clamp-3 max-w-2xl' : 'line-clamp-2'}`}>{p.problem}</p>
-
-      <ul className="space-y-1.5">
-        {p.contributions.slice(0, featured ? 3 : 2).map(c => (
-          <li key={c} className="flex items-start gap-2 text-sm text-ink-600 dark:text-paper-300/80">
-            <span className="mt-1.5 w-1 h-1 rounded-full bg-primary/70 flex-shrink-0" />
-            {c}
-          </li>
-        ))}
-      </ul>
-
-      <div className="flex flex-wrap gap-x-3 gap-y-1 mt-auto pt-1 font-mono text-[11px] text-ink-400 dark:text-paper-300/50">
-        {p.tech.slice(0, featured ? 6 : 4).map((t, idx) => (
-          <span key={t}>{t}{idx < Math.min(p.tech.length, featured ? 6 : 4) - 1 && <span className="text-ink-300 dark:text-paper-100/15 ml-3">/</span>}</span>
-        ))}
-      </div>
-
-      <div className="flex flex-wrap items-center gap-2 pt-2">
-        <button
-          onClick={e => {
-            e.stopPropagation()
-            trackProjectView(p.title, p.category)
-            onOpen(p)
-          }}
-          aria-label={`View ${p.title} case study`}
-          className="text-xs font-medium flex items-center gap-1.5 px-4 py-2 bg-ink-900 dark:bg-paper-100 text-paper-50 dark:text-ink-950 hover:bg-primary dark:hover:bg-primary-light transition-all duration-200"
-        >
-          View Case Study →
-        </button>
-        {p.liveUrl && (
-          <a
-            href={p.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={e => {
-              e.stopPropagation()
-              trackProjectLink(p.title, 'Live Site', p.liveUrl)
-            }}
-            className="text-xs font-medium flex items-center gap-1.5 px-4 py-2 border border-ink-900/15 dark:border-paper-100/15 text-ink-700 dark:text-paper-300 hover:border-primary/60 transition-all duration-200"
-          >
-            <FiExternalLink size={13} /> Live Site
-          </a>
+        {/* Architectural Layers */}
+        {project.architecture && (
+          <div className="pt-3 border-t border-slate-200/80 dark:border-slate-800">
+            <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400 dark:text-slate-500 font-bold mb-2.5 flex items-center gap-1.5">
+              <FiLayers size={13} className="text-primary" />
+              <span>System Architecture & Vertical Slice</span>
+            </div>
+            <div className="grid sm:grid-cols-2 gap-2.5 text-xs">
+              {project.architecture.frontend && (
+                <div className="p-2.5 rounded-lg bg-white dark:bg-surface-900 border border-slate-200/70 dark:border-slate-800 flex items-start gap-2.5 hover:border-primary/40 transition-colors">
+                  <FiCpu className="text-primary mt-0.5 flex-shrink-0" size={14} />
+                  <div>
+                    <span className="font-bold text-slate-800 dark:text-slate-200">Frontend: </span>
+                    <span className="text-slate-600 dark:text-slate-400">{project.architecture.frontend}</span>
+                  </div>
+                </div>
+              )}
+              {project.architecture.backend && (
+                <div className="p-2.5 rounded-lg bg-white dark:bg-surface-900 border border-slate-200/70 dark:border-slate-800 flex items-start gap-2.5 hover:border-primary/40 transition-colors">
+                  <FiServer className="text-primary mt-0.5 flex-shrink-0" size={14} />
+                  <div>
+                    <span className="font-bold text-slate-800 dark:text-slate-200">Backend: </span>
+                    <span className="text-slate-600 dark:text-slate-400">{project.architecture.backend}</span>
+                  </div>
+                </div>
+              )}
+              {project.architecture.database && (
+                <div className="p-2.5 rounded-lg bg-white dark:bg-surface-900 border border-slate-200/70 dark:border-slate-800 flex items-start gap-2.5 hover:border-primary/40 transition-colors">
+                  <FiDatabase className="text-primary mt-0.5 flex-shrink-0" size={14} />
+                  <div>
+                    <span className="font-bold text-slate-800 dark:text-slate-200">Database: </span>
+                    <span className="text-slate-600 dark:text-slate-400">{project.architecture.database}</span>
+                  </div>
+                </div>
+              )}
+              {(project.architecture.queue || project.architecture.storage || project.architecture.dataAccess) && (
+                <div className="p-2.5 rounded-lg bg-white dark:bg-surface-900 border border-slate-200/70 dark:border-slate-800 flex items-start gap-2.5 hover:border-emerald-500/40 transition-colors">
+                  <FiServer className="text-emerald-500 mt-0.5 flex-shrink-0" size={14} />
+                  <div>
+                    <span className="font-bold text-slate-800 dark:text-slate-200">High-Performance Layer: </span>
+                    <span className="text-slate-600 dark:text-slate-400">
+                      {project.architecture.queue || project.architecture.storage || project.architecture.dataAccess}
+                    </span>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
         )}
+      </div>
+
+      {/* Key Highlights */}
+      <div className="mt-5 space-y-2">
+        <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400 dark:text-slate-500 font-bold">
+          Key Production Contributions
+        </div>
+        <div className="grid sm:grid-cols-2 gap-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+          {project.highlights.map(h => (
+            <div key={h} className="flex items-start gap-2.5">
+              <FiCheckCircle size={15} className="text-emerald-500 mt-0.5 flex-shrink-0" />
+              <span>{h}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Expandable Engineering Challenges & Solutions */}
+      {project.challenges && (
+        <div className="mt-5 pt-3 border-t border-slate-200/80 dark:border-slate-800">
+          <button
+            onClick={toggleExpand}
+            className="flex items-center justify-between w-full py-2 px-3 rounded-lg bg-slate-100/70 dark:bg-surface-850 hover:bg-slate-200/70 dark:hover:bg-surface-800 text-xs font-mono font-semibold text-slate-800 dark:text-slate-200 transition-colors"
+          >
+            <span className="flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+              <span>{expanded ? 'Hide Technical Challenges & Bottlenecks' : 'Inspect Solved Technical Challenges & Bottlenecks'}</span>
+            </span>
+            {expanded ? <FiChevronUp size={16} /> : <FiChevronDown size={16} />}
+          </button>
+
+          <AnimatePresence>
+            {expanded && (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: 'auto' }}
+                exit={{ opacity: 0, height: 0 }}
+                transition={{ duration: 0.25 }}
+                className="mt-3 space-y-3 overflow-hidden"
+              >
+                {project.challenges.map((c, i) => (
+                  <div
+                    key={i}
+                    className="p-4 rounded-xl bg-white dark:bg-surface-900 border border-slate-200 dark:border-slate-800 text-xs space-y-2 shadow-xs"
+                  >
+                    <div className="font-bold text-rose-600 dark:text-rose-400 flex items-start gap-2">
+                      <span className="px-1.5 py-0.5 rounded bg-rose-50 dark:bg-rose-950/40 text-[10px] font-mono uppercase">Hurdle</span>
+                      <span className="text-slate-900 dark:text-slate-100">{c.challenge}</span>
+                    </div>
+                    <div className="text-slate-600 dark:text-slate-300 leading-relaxed pl-3 border-l-2 border-emerald-500 text-xs sm:text-sm">
+                      <span className="font-bold text-emerald-600 dark:text-emerald-400">Engineered Fix: </span>
+                      {c.solution}
+                    </div>
+                  </div>
+                ))}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      )}
+
+      {/* Tech Stack & Status Footer */}
+      <div className="mt-5 pt-4 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap gap-1.5">
+          {project.tech.map(t => (
+            <span
+              key={t}
+              className="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-surface-850 text-slate-700 dark:text-slate-300 border border-slate-200/70 dark:border-slate-750 hover:border-primary/50 transition-colors"
+            >
+              {t}
+            </span>
+          ))}
+        </div>
+        <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
+          {project.accessStatus}
+        </span>
       </div>
     </motion.article>
   )
 }
 
+function SecondaryCard({ project }) {
+  return (
+    <div className="card-surface p-5 sm:p-6 space-y-3 hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-md transition-all duration-200">
+      <div className="flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400 pb-2 border-b border-slate-200/80 dark:border-slate-800">
+        <span>{project.category}</span>
+        <span className="text-primary dark:text-primary-light font-semibold">{project.badge}</span>
+      </div>
+      <h4 className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100">
+        {project.title}
+      </h4>
+      <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+        {project.overview}
+      </p>
+      <ul className="space-y-1.5 text-xs text-slate-700 dark:text-slate-300 pt-1">
+        {project.highlights.slice(0, 3).map(h => (
+          <li key={h} className="flex items-start gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 flex-shrink-0" />
+            <span>{h}</span>
+          </li>
+        ))}
+      </ul>
+      <div className="flex flex-wrap gap-1.5 pt-3 border-t border-slate-200/80 dark:border-slate-800">
+        {project.tech.map(t => (
+          <span key={t} className="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-surface-850 text-slate-600 dark:text-slate-400">
+            {t}
+          </span>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 export default function Projects() {
-  const [active, setActive] = useState(null)
+  const [selectedFilter, setSelectedFilter] = useState('All Systems')
+
+  const filterMatches = p => {
+    if (selectedFilter === 'All Systems') return true
+    if (selectedFilter === 'POS & Retail') return p.category.includes('Operations') || p.title.includes('POS')
+    if (selectedFilter === 'Cloud & Middleware') return p.category.includes('Middleware') || p.category.includes('Windows')
+    if (selectedFilter === 'Full-Stack Web') return p.category.includes('Full-Stack') || p.category.includes('Freelance')
+    return true
+  }
+
+  const spotlightFiltered = projects.filter(p => p.spotlight && filterMatches(p))
+  const secondaryFiltered = projects.filter(p => !p.spotlight && filterMatches(p))
 
   return (
-    <section id="projects" className="section-padding relative">
+    <section id="projects" className="section-padding bg-slate-50/50 dark:bg-surface-950">
       <div className="container-max">
         <SectionTitle
           index="01"
-          label="Selected Work"
-          title="What I've built"
-          subtitle={
-            <>
-              Production systems shipped at{' '}
-              <span className="font-semibold text-ink-900 dark:text-paper-100">Makinus</span>, plus an independent{' '}
-              <span className="font-semibold text-ink-900 dark:text-paper-100">freelance platform</span> built and shipped solo.
-            </>
-          }
+          label="Production Systems & Work"
+          title="Engineered for Production Scale"
+          subtitle="Real-world distributed systems, point-of-sale infrastructure, and full-stack platforms shipped at Makinus and delivered independently as freelance products."
         />
 
-        <div className="grid lg:grid-cols-2 gap-5">
-          {projects.map((p, i) => (
-            <ProjectCard key={p.title} p={p} i={i} onOpen={setActive} featured={p.featured} />
+        {/* Filter Pills */}
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
+          {FILTERS.map(f => (
+            <button
+              key={f}
+              onClick={() => setSelectedFilter(f)}
+              className={`px-4 py-2 rounded-full text-xs font-mono font-medium transition-all duration-200 cursor-pointer ${
+                selectedFilter === f
+                  ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm scale-[1.02]'
+                  : 'bg-white dark:bg-surface-850 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-600'
+              }`}
+            >
+              {f}
+            </button>
           ))}
         </div>
-      </div>
 
-      <AnimatePresence>
-        {active && <ProjectModal project={active} onClose={() => setActive(null)} />}
-      </AnimatePresence>
+        {/* Flagship Spotlight Case Studies */}
+        <div className="space-y-8">
+          {spotlightFiltered.map((project, idx) => (
+            <SpotlightCard key={project.id} project={project} index={idx} />
+          ))}
+        </div>
+
+        {/* Secondary Engineering Work */}
+        {secondaryFiltered.length > 0 && (
+          <div className="mt-14 pt-10 border-t border-slate-200 dark:border-slate-800">
+            <div className="mb-6">
+              <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
+                Additional Production Architectures & Background Services
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                Supplementary enterprise systems deployed across Windows Services, Azure, and cloud storage.
+              </p>
+            </div>
+            <div className="grid md:grid-cols-2 gap-5">
+              {secondaryFiltered.map(project => (
+                <SecondaryCard key={project.id} project={project} />
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
     </section>
   )
 }

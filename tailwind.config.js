@@ -5,42 +5,30 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: '#B8894A',
-        'primary-dark': '#9C7139',
-        'primary-light': '#D1A66B',
-        ink: {
-          950: '#05070a',
-          900: '#0D1117',
-          850: '#111722',
-          800: '#161d2b',
-          700: '#1f2838',
-          600: '#2c3749',
+        primary: {
+          DEFAULT: '#4F46E5', // Indigo 600
+          light: '#6366F1',   // Indigo 500
+          dark: '#4338CA',    // Indigo 700
+          subtle: 'rgba(99, 102, 241, 0.1)',
         },
-        paper: {
-          50: '#FBF9F4',
-          100: '#F7F4EE',
-          200: '#EFE9DD',
-          300: '#E2D9C6',
+        surface: {
+          50: '#F8FAFC',
+          100: '#F1F5F9',
+          200: '#E2E8F0',
+          800: '#1E293B',
+          850: '#141D2E',
+          900: '#0F172A',
+          950: '#0B0F17',
+        },
+        production: {
+          DEFAULT: '#10B981', // Emerald 500
+          subtle: 'rgba(16, 185, 129, 0.1)',
         },
       },
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        display: ['Fraunces', 'serif'],
+        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
-      },
-      animation: {
-        'fade-up': 'fade-up 0.8s cubic-bezier(0.16,1,0.3,1) forwards',
-        'draw-line': 'draw-line 1.2s cubic-bezier(0.65,0,0.35,1) forwards',
-      },
-      keyframes: {
-        'fade-up': {
-          '0%': { opacity: 0, transform: 'translateY(28px)' },
-          '100%': { opacity: 1, transform: 'translateY(0)' },
-        },
-        'draw-line': {
-          '0%': { transform: 'scaleX(0)' },
-          '100%': { transform: 'scaleX(1)' },
-        },
       },
     },
   },

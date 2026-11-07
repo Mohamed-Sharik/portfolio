@@ -6,16 +6,14 @@ import useAnalytics from './hooks/useAnalytics'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Hero from './sections/Hero'
+import MetricsBar from './sections/MetricsBar'
 import Projects from './sections/Projects'
 import Experience from './sections/Experience'
 import Skills from './sections/Skills'
-import About from './sections/About'
-import Education from './sections/Education'
-import Testimonials from './sections/Testimonials'
+import Credentials from './sections/Credentials'
 import Contact from './sections/Contact'
 
 // The analytics dashboard pulls in chart.js — keep it out of the main bundle
-// so portfolio visitors never download it.
 const Analytics = lazy(() => import('./pages/Analytics'))
 
 function Portfolio() {
@@ -23,22 +21,21 @@ function Portfolio() {
   useAnalytics()
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-surface-50 dark:bg-surface-950 text-slate-900 dark:text-slate-100 flex flex-col">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-indigo-600 focus:text-white focus:font-semibold focus:shadow-lg"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-primary focus:text-white focus:font-semibold focus:shadow-lg"
       >
         Skip to content
       </a>
       <Navbar dark={dark} toggleTheme={toggle} />
-      <main id="main">
+      <main id="main" className="flex-1">
         <Hero />
+        <MetricsBar />
         <Projects />
-        <About />
         <Experience />
         <Skills />
-        <Education />
-        <Testimonials />
+        <Credentials />
         <Contact />
       </main>
       <Footer />
