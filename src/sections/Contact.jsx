@@ -42,6 +42,7 @@ export default function Contact() {
   const formRef = useRef()
   const [status, setStatus] = useState('idle')
   const [form, setForm] = useState({ name: '', email: '', message: '' })
+  const [honeypot, setHoneypot] = useState('')
   const [errors, setErrors] = useState({})
   const [touched, setTouched] = useState({})
 
@@ -68,6 +69,13 @@ export default function Contact() {
     const errs = validate(form)
     setErrors(errs)
     if (Object.keys(errs).length > 0) return
+
+    // Bot trap: if honeypot was filled out, act like success without sending
+    if (honeypot) {
+      setStatus('success')
+      setForm({ name: '', email: '', message: '' })
+      return
+    }
 
     setStatus('loading')
     try {
@@ -217,6 +225,16 @@ export default function Contact() {
                 noValidate
                 className="card-surface p-6 sm:p-8 space-y-4 shadow-sm hover:shadow-md transition-shadow"
               >
+                {/* Honeypot field for bot spam prevention */}
+                <input
+                  type="text"
+                  name="_website_gateway"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  className="hidden opacity-0 pointer-events-none absolute -left-[9999px]"
+                  value={honeypot}
+                  onChange={e => setHoneypot(e.target.value)}
+                />
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="contact-name" className="block text-xs font-mono font-bold text-slate-700 dark:text-slate-300 mb-1.5">

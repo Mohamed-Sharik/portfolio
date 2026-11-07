@@ -40,8 +40,14 @@ export default function Navbar({ dark, toggleTheme }) {
           duration={500}
           className="group cursor-pointer select-none flex items-center gap-2.5"
         >
-          <div className="w-8 h-8 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 flex items-center justify-center font-mono text-xs font-bold shadow-xs">
-            MS
+          <div className="relative">
+            <div className="w-8 h-8 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 flex items-center justify-center font-mono text-xs font-bold shadow-xs">
+              MS
+            </div>
+            <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5" title="Available for hire">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500 ring-2 ring-white dark:ring-surface-950" />
+            </span>
           </div>
           <div className="flex flex-col">
             <span className="font-semibold text-sm text-slate-900 dark:text-slate-100 tracking-tight leading-tight">
@@ -86,9 +92,9 @@ export default function Navbar({ dark, toggleTheme }) {
             <FiDownload size={13} /> Resume
           </a>
           <motion.button
-            onClick={() => {
+            onClick={e => {
               trackThemeChange(dark ? 'light' : 'dark')
-              toggleTheme()
+              toggleTheme(e)
             }}
             aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
             whileTap={{ scale: 0.9 }}

@@ -278,7 +278,7 @@ export default function Projects() {
         />
 
         {/* Filter Pills */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-8">
           {FILTERS.map(f => (
             <button
               key={f}
@@ -292,6 +292,16 @@ export default function Projects() {
               {f}
             </button>
           ))}
+        </div>
+
+        {/* Client Production & IP Confidentiality Notice */}
+        <div className="max-w-3xl mx-auto mb-10 p-3.5 sm:p-4 rounded-xl bg-slate-100/80 dark:bg-surface-900/80 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3 text-xs text-slate-600 dark:text-slate-400">
+          <div className="flex items-center gap-2.5">
+            <FiShield size={16} className="text-amber-500 flex-shrink-0" />
+            <span>
+              <strong className="text-slate-900 dark:text-slate-200 font-semibold">Production Systems Disclosure:</strong> Codebases for commercial client platforms and retail POS are proprietary under NDA. Architectural diagrams, tech stack choices, and performance outcomes are shared above.
+            </span>
+          </div>
         </div>
 
         {/* Flagship Spotlight Case Studies */}

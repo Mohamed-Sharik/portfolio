@@ -9,8 +9,13 @@
     overflow-x: hidden;
   }
   body {
+    /* font-sans → Inter (body); font-display → Syne (headings) */
     @apply font-sans bg-surface-50 text-slate-900 dark:bg-surface-950 dark:text-slate-100 transition-colors duration-200 antialiased;
     overflow-x: hidden;
+  }
+  /* Apply display font to all heading levels globally */
+  h1, h2, h3, h4 {
+    font-family: 'Syne', system-ui, sans-serif;
   }
   ::selection {
     @apply bg-primary/20 text-primary-dark dark:text-primary-light;
@@ -45,6 +50,25 @@
       linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
       linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
   }
+}
+
+/* View Transitions API support for circular theme toggle */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 999;
+}
+.dark::view-transition-old(root) {
+  z-index: 999;
+}
+.dark::view-transition-new(root) {
+  z-index: 1;
 }
 
 ::-webkit-scrollbar {
