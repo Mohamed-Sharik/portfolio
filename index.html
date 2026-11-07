@@ -3,71 +3,61 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Mohamed Sharik A — Full Stack Software Developer specializing in React, .NET, Node.js, and scalable business applications. Available for hire." />
-    <meta name="keywords" content="Full Stack Developer, React, .NET, Node.js, TypeScript, Portfolio, Mohamed Sharik, Hire Developer, Software Engineer" />
-    <meta name="author" content="Mohamed Sharik A" />
-    <meta name="robots" content="index, follow" />
-    <meta name="format-detection" content="telephone=no" />
-    <link rel="canonical" href="https://mohamed-sharik.vercel.app/" />
 
-    <!-- Browser chrome color (adapts to theme) -->
-    <meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)" />
+    <!--
+      NOTE: All SEO meta tags (description, OG, Twitter, JSON-LD, canonical)
+      are injected at runtime by src/components/seo/PageHead.jsx via
+      react-helmet-async. During prerender (vite-plugin-prerender, Step 4)
+      they will be baked into the static HTML so Googlebot sees them.
 
-    <!-- Open Graph / Social Media -->
-    <meta property="og:title" content="Mohamed Sharik A | Full Stack Developer - Available for Hire" />
-    <meta property="og:description" content="Full Stack Developer with expertise in React, .NET Core, Node.js, and Azure. Built production systems handling 10K+ daily transactions. Download resume & schedule a call." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://mohamed-sharik.vercel.app/" />
-    <meta property="og:site_name" content="Mohamed Sharik A" />
-    <meta property="og:image" content="https://mohamed-sharik.vercel.app/og-image.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Mohamed Sharik A — Full Stack Software Developer" />
+      Only truly static / bootstrap tags live here:
+        - charset / viewport (must be in raw HTML)
+        - theme-color (applied before JS loads to prevent flash)
+        - Favicons / web manifest
+        - Font preconnects (CDN handshake before JS runs = faster LCP)
+        - Dark mode init script (must run before first paint)
+    -->
 
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Mohamed Sharik A | Full Stack Developer" />
-    <meta name="twitter:description" content="Full Stack Developer specializing in React, .NET, Node.js. Available for hire." />
-    <meta name="twitter:image" content="https://mohamed-sharik.vercel.app/og-image.jpg" />
-    
-    <!-- Structured Data for SEO -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Mohamed Sharik A",
-      "jobTitle": "Full Stack Software Developer",
-      "url": "https://mohamed-sharik.vercel.app",
-      "sameAs": [
-        "https://www.linkedin.com/in/mohamed-sharik",
-        "https://github.com/Mohamed-Sharik"
-      ],
-      "knowsAbout": ["React", "TypeScript", ".NET Core", "Node.js", "Azure", "Full Stack Development"],
-      "email": "mohamedsharik10@gmail.com",
-      "telephone": "+919786068404"
-    }
-    </script>
-    
+    <!-- Browser chrome colour — matches Tailwind surface tokens -->
+    <meta name="theme-color" content="#F8F9FB" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0C0E12" media="(prefers-color-scheme: dark)" />
+
+    <!-- Favicons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
     <link rel="manifest" href="/site.webmanifest" />
-    <title>Mohamed Sharik A | Full Stack Developer - Available for Hire</title>
+
+    <!--
+      Fonts: Syne (display/headings) + Inter (body) + JetBrains Mono (code/labels)
+      Load order: preconnect CDN first, then stylesheet.
+      Syne 800 is LCP-critical (H1 hero name) so it's first in the string.
+      font-display=swap prevents invisible text during load.
+    -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
 
-    <!-- Apply saved/system theme before first paint to prevent a light-mode flash -->
+    <!-- Fallback title shown before React mounts (overwritten by PageHead) -->
+    <title>Mohamed Sharik A — Full-Stack Engineer</title>
+
+    <!--
+      Dark-mode init: reads localStorage before first paint to prevent
+      a white flash on visitors who prefer dark mode.
+      Must stay inline — cannot be deferred.
+    -->
     <script>
       (function () {
         try {
-          var stored = localStorage.getItem('theme');
+          var stored = localStorage.getItem('theme')
           var dark = stored
             ? stored === 'dark'
-            : window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (dark) document.documentElement.classList.add('dark');
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+          if (dark) document.documentElement.classList.add('dark')
         } catch (e) {}
-      })();
+      })()
     </script>
   </head>
   <body>

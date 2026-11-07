@@ -13,9 +13,7 @@ function useSectionEngagement() {
       'projects',
       'experience',
       'skills',
-      'education',
-      'about',
-      'testimonials',
+      'credentials',
       'contact',
     ]
 

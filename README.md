@@ -8,8 +8,9 @@ Personal portfolio built with React (Vite), Tailwind CSS, and Framer Motion.
 
 ```
 src/
+├── data/             # Centralized typed data schemas (config, projects, experience, skills, testimonials)
 ├── components/       # Reusable UI (Navbar, Footer, SectionWrapper, SectionTitle, PasswordGate)
-├── sections/         # Page sections (Hero, About, Skills, Projects, Experience, Education, Testimonials, Contact)
+├── sections/         # Flagship sections (Hero, MetricsBar, Projects, Experience, Skills, Credentials, Contact)
 ├── pages/            # Analytics dashboard (lazy-loaded, password-gated)
 ├── hooks/            # Custom hooks (useTheme, useActiveSection, useAnalytics, useScrollLock, useFocusTrap)
 ├── App.jsx

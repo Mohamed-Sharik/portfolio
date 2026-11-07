@@ -1,0 +1,61 @@
+export const siteConfig = {
+  name: 'Mohamed Sharik A',
+  title: 'Full Stack Software Developer',
+  headline: 'Engineering resilient backend APIs, distributed systems, and modern web applications.',
+  subheadline:
+    'Full-stack software engineer with hands-on production experience spanning React, .NET Core, Node.js, and relational databases. Currently owning features end-to-end at Makinus, including POS infrastructure powering a 70+ outlet retail chain.',
+  status: {
+    available: true,
+    label: 'Open to Opportunities',
+    location: 'Tamil Nadu, India',
+    mode: 'Full-time / High-impact Freelance',
+  },
+  metrics: [
+    { label: 'Outlets in Production', value: '70+', detail: 'High-volume café & jewellery POS', accent: 'from-amber-500 to-orange-500' },
+    { label: 'Query Latency Cut', value: '30%', detail: 'ADO.NET hot-path optimization', accent: 'from-emerald-500 to-teal-500' },
+    { label: 'Vertical Slice Ownership', value: 'Full Stack', detail: 'React UI → .NET/Node API → SQL', accent: 'from-indigo-500 to-violet-500' },
+    { label: 'Freelance Platform', value: 'Live in Prod', detail: 'Public site + secured admin CMS', accent: 'from-cyan-500 to-blue-500' },
+  ],
+  socials: {
+    linkedin: {
+      name: 'LinkedIn',
+      url: 'https://www.linkedin.com/in/mohamed-sharik',
+      handle: 'mohamed-sharik',
+      brandColor: '#0A66C2',
+      hoverClass: 'hover:bg-[#0A66C2] hover:text-white hover:border-[#0A66C2] hover:shadow-[0_4px_14px_rgba(10,102,194,0.35)]',
+      textHover: 'hover:text-[#0A66C2]',
+    },
+    github: {
+      name: 'GitHub',
+      url: 'https://github.com/Mohamed-Sharik',
+      handle: 'Mohamed-Sharik',
+      brandColor: '#24292F',
+      hoverClass: 'hover:bg-[#24292F] hover:text-white dark:hover:bg-white dark:hover:text-[#0F172A] hover:border-transparent hover:shadow-[0_4px_14px_rgba(0,0,0,0.25)]',
+      textHover: 'hover:text-slate-900 dark:hover:text-white',
+    },
+    email: {
+      name: 'Email',
+      url: 'mailto:mohamedsharik10@gmail.com',
+      handle: 'mohamedsharik10@gmail.com',
+      brandColor: '#EA4335',
+      hoverClass: 'hover:bg-[#EA4335] hover:text-white hover:border-[#EA4335] hover:shadow-[0_4px_14px_rgba(234,67,53,0.35)]',
+      textHover: 'hover:text-[#EA4335]',
+    },
+    whatsapp: {
+      name: 'WhatsApp',
+      url: 'https://wa.me/919786068404?text=Hi%20Sharik%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20connect!',
+      handle: '+91 97860 68404',
+      brandColor: '#25D366',
+      hoverClass: 'hover:bg-[#25D366] hover:text-white hover:border-[#25D366] hover:shadow-[0_4px_14px_rgba(37,211,102,0.35)]',
+      textHover: 'hover:text-[#25D366]',
+    },
+  },
+  contact: {
+    email: 'mohamedsharik10@gmail.com',
+    phone: '+91 97860 68404',
+    whatsapp: 'https://wa.me/919786068404?text=Hi%20Sharik%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20connect!',
+    linkedin: 'https://www.linkedin.com/in/mohamed-sharik',
+    github: 'https://github.com/Mohamed-Sharik',
+    resumeUrl: '/resume.pdf',
+  },
+}
