@@ -2,9 +2,10 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-scroll'
 import { motion, AnimatePresence } from 'framer-motion'
 import { HiSun, HiMoon, HiMenu, HiX } from 'react-icons/hi'
-import { FiDownload } from 'react-icons/fi'
+import { FiDownload, FiGithub } from 'react-icons/fi'
 import { useActiveSection } from '../hooks/useActiveSection'
-import { trackResumeDownload, trackThemeChange, trackNavClick } from '../hooks/useAnalytics'
+import { trackResumeDownload, trackThemeChange, trackNavClick, trackOutboundLink } from '../hooks/useAnalytics'
+import { siteConfig } from '../data/config'
 
 const NAV_LINKS = [
   { id: 'projects', label: 'Systems & Work', n: '01' },
@@ -90,6 +91,18 @@ export default function Navbar({ dark, toggleTheme }) {
             className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-primary dark:hover:bg-slate-200 text-xs font-medium tracking-wide transition-colors duration-150 shadow-xs"
           >
             <FiDownload size={13} /> Resume
+          </a>
+          {/* Portfolio source code — visible proof this site is real, inspectable code */}
+          <a
+            href={siteConfig.socials.github.portfolioRepo}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackOutboundLink('Portfolio Source', siteConfig.socials.github.portfolioRepo)}
+            aria-label="View portfolio source code on GitHub"
+            title="View this portfolio's source code on GitHub"
+            className="hidden sm:inline-flex items-center gap-1.5 p-2 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-slate-900 dark:hover:border-white hover:bg-slate-900 dark:hover:bg-white hover:text-white dark:hover:text-slate-900 transition-all duration-150 shadow-xs"
+          >
+            <FiGithub size={15} />
           </a>
           <motion.button
             onClick={e => {

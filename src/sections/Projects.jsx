@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import SectionTitle from '../components/SectionTitle'
 import { projects } from '../data/projects'
@@ -13,17 +13,26 @@ import {
   FiLayers,
   FiArrowUpRight,
   FiShield,
+  FiGithub,
+  FiGlobe,
+  FiLock,
+  FiRefreshCw,
 } from 'react-icons/fi'
 import { trackProjectView, trackProjectLink } from '../hooks/useAnalytics'
+import { filterMatches } from '../utils/projectFilters'
 
 const FILTERS = ['All Systems', 'POS & Retail', 'Cloud & Middleware', 'Full-Stack Web']
 
 function SpotlightCard({ project, index }) {
   const [expanded, setExpanded] = useState(false)
+  const accordionRef = useRef(null)
 
   const toggleExpand = () => {
     if (!expanded) {
       trackProjectView(project.title, project.category)
+      setTimeout(() => {
+        accordionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+      }, 70)
     }
     setExpanded(prev => !prev)
   }
@@ -40,11 +49,11 @@ function SpotlightCard({ project, index }) {
       {/* Header Meta */}
       <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200/80 dark:border-slate-800">
         <div className="flex items-center gap-2.5">
-          <span className="font-mono text-xs font-bold text-primary dark:text-primary-light bg-primary/10 px-2 py-0.5 rounded">
-            SYS 0{index + 1}
+          <span className="font-mono text-[11px] font-bold text-primary dark:text-primary-light bg-primary/10 px-2 py-0.5 rounded tracking-wide">
+            FLAGSHIP 0{index + 1}
           </span>
           <span className="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-600" />
-          <span className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          <span className="text-xs font-mono uppercase tracking-wider text-slate-600 dark:text-slate-350">
             {project.category}
           </span>
         </div>
@@ -57,22 +66,94 @@ function SpotlightCard({ project, index }) {
 
       {/* Title & Overview */}
       <div className="mt-5 space-y-3">
-        <div className="flex flex-wrap items-baseline justify-between gap-3">
+        <div className="flex flex-wrap items-start justify-between gap-3">
           <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100 tracking-tight group-hover:text-primary dark:group-hover:text-primary-light transition-colors duration-200">
             {project.title}
           </h3>
-          {project.liveUrl && (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackProjectLink(project.title, 'Live URL', project.liveUrl)}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-primary dark:hover:bg-slate-200 transition-all duration-150 shadow-xs active:scale-[0.98]"
-            >
-              <span>Visit Live Platform</span>
-              <FiArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </a>
-          )}
+
+          {/* ── Proof Links cluster ── */}
+          <div className="flex flex-wrap items-center gap-2">
+
+            {/* Live public site */}
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackProjectLink(project.title, 'Live URL', project.liveUrl)}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-primary dark:hover:bg-slate-200 transition-all duration-150 shadow-xs active:scale-[0.98]"
+              >
+                <FiGlobe size={13} />
+                <span>Live Site</span>
+                <FiArrowUpRight size={13} />
+              </a>
+            )}
+
+            {/* GitHub source code */}
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackProjectLink(project.title, 'Source Code', project.githubUrl)}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-1.5 rounded-lg
+                           border border-slate-300 dark:border-slate-700
+                           bg-white dark:bg-surface-900
+                           text-slate-800 dark:text-slate-200
+                           hover:border-slate-900 dark:hover:border-white
+                           hover:bg-slate-900 dark:hover:bg-white
+                           hover:text-white dark:hover:text-slate-900
+                           transition-all duration-150 shadow-xs active:scale-[0.98]"
+              >
+                <FiGithub size={13} />
+                <span>Source Code</span>
+              </a>
+            )}
+
+            {/* Client public website (POS / enterprise proof) */}
+            {project.clientUrl && (
+              <a
+                href={project.clientUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackProjectLink(project.title, 'Client Site', project.clientUrl)}
+                title="Official client website — verifies this is a real production deployment"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-1.5 rounded-lg
+                           border border-emerald-300 dark:border-emerald-800
+                           bg-emerald-50 dark:bg-emerald-950/40
+                           text-emerald-800 dark:text-emerald-300
+                           hover:bg-emerald-500 hover:text-white hover:border-emerald-500
+                           dark:hover:bg-emerald-500 dark:hover:text-white dark:hover:border-emerald-500
+                           transition-all duration-150 shadow-xs active:scale-[0.98]"
+              >
+                <FiCheckCircle size={13} />
+                <span>Verify Client</span>
+                <FiArrowUpRight size={13} />
+              </a>
+            )}
+
+            {/* Login-gated system link (POS dashboard) */}
+            {project.posUrl && (
+              <a
+                href={project.posUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackProjectLink(project.title, 'POS System', project.posUrl)}
+                title="Live POS system — requires client credentials to access"
+                className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg
+                           border border-amber-300 dark:border-amber-800/70
+                           bg-amber-50 dark:bg-amber-950/30
+                           text-amber-800 dark:text-amber-400
+                           hover:bg-amber-500 hover:text-white hover:border-amber-500
+                           transition-all duration-150 shadow-xs active:scale-[0.98] font-mono"
+              >
+                <FiLock size={12} />
+                <span>Live POS</span>
+                <span className="text-[10px] opacity-70">(login req.)</span>
+              </a>
+            )}
+
+          </div>
         </div>
         <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
           {project.overview}
@@ -159,10 +240,10 @@ function SpotlightCard({ project, index }) {
 
       {/* Expandable Engineering Challenges & Solutions */}
       {project.challenges && (
-        <div className="mt-5 pt-3 border-t border-slate-200/80 dark:border-slate-800">
+        <div ref={accordionRef} className="mt-5 pt-3 border-t border-slate-200/80 dark:border-slate-800">
           <button
             onClick={toggleExpand}
-            className="flex items-center justify-between w-full py-2 px-3 rounded-lg bg-slate-100/70 dark:bg-surface-850 hover:bg-slate-200/70 dark:hover:bg-surface-800 text-xs font-mono font-semibold text-slate-800 dark:text-slate-200 transition-colors"
+            className="flex items-center justify-between w-full py-2.5 px-3 rounded-lg bg-slate-100/70 dark:bg-surface-850 hover:bg-slate-200/70 dark:hover:bg-surface-800 text-xs font-mono font-semibold text-slate-800 dark:text-slate-200 transition-colors"
           >
             <span className="flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-primary" />
@@ -202,7 +283,7 @@ function SpotlightCard({ project, index }) {
       )}
 
       {/* Tech Stack & Status Footer */}
-      <div className="mt-5 pt-4 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+      <div className="mt-5 pt-4 border-t border-slate-200/80 dark:border-slate-800 space-y-3">
         <div className="flex flex-wrap gap-1.5">
           {project.tech.map(t => (
             <span
@@ -213,9 +294,38 @@ function SpotlightCard({ project, index }) {
             </span>
           ))}
         </div>
-        <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
-          {project.accessStatus}
-        </span>
+        {/* Access status + any extra proof links */}
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
+            {project.accessStatus}
+          </span>
+          <div className="flex flex-wrap gap-2">
+            {project.clientUrl && (
+              <a
+                href={project.clientUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackProjectLink(project.title, 'Client Site', project.clientUrl)}
+                className="inline-flex items-center gap-1 text-[11px] font-mono font-medium text-emerald-700 dark:text-emerald-400 hover:underline"
+              >
+                <FiCheckCircle size={11} />
+                chaikings.com ↗
+              </a>
+            )}
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackProjectLink(project.title, 'Source Code', project.githubUrl)}
+                className="inline-flex items-center gap-1 text-[11px] font-mono font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:underline"
+              >
+                <FiGithub size={11} />
+                View Source ↗
+              </a>
+            )}
+          </div>
+        </div>
       </div>
     </motion.article>
   )
@@ -256,16 +366,8 @@ function SecondaryCard({ project }) {
 export default function Projects() {
   const [selectedFilter, setSelectedFilter] = useState('All Systems')
 
-  const filterMatches = p => {
-    if (selectedFilter === 'All Systems') return true
-    if (selectedFilter === 'POS & Retail') return p.category.includes('Operations') || p.title.includes('POS')
-    if (selectedFilter === 'Cloud & Middleware') return p.category.includes('Middleware') || p.category.includes('Windows')
-    if (selectedFilter === 'Full-Stack Web') return p.category.includes('Full-Stack') || p.category.includes('Freelance')
-    return true
-  }
-
-  const spotlightFiltered = projects.filter(p => p.spotlight && filterMatches(p))
-  const secondaryFiltered = projects.filter(p => !p.spotlight && filterMatches(p))
+  const spotlightFiltered = projects.filter(p => p.spotlight && filterMatches(selectedFilter, p))
+  const secondaryFiltered = projects.filter(p => !p.spotlight && filterMatches(selectedFilter, p))
 
   return (
     <section id="projects" className="section-padding bg-slate-50/50 dark:bg-surface-950">
@@ -305,11 +407,29 @@ export default function Projects() {
         </div>
 
         {/* Flagship Spotlight Case Studies */}
-        <div className="space-y-8">
-          {spotlightFiltered.map((project, idx) => (
-            <SpotlightCard key={project.id} project={project} index={idx} />
-          ))}
-        </div>
+        {spotlightFiltered.length > 0 ? (
+          <div className="space-y-8">
+            {spotlightFiltered.map((project, idx) => (
+              <SpotlightCard key={project.id} project={project} index={idx} />
+            ))}
+          </div>
+        ) : secondaryFiltered.length === 0 ? (
+          <div className="card-surface p-10 text-center max-w-md mx-auto space-y-3 my-6 shadow-sm">
+            <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+              No systems match &ldquo;{selectedFilter}&rdquo;
+            </p>
+            <p className="text-xs text-slate-600 dark:text-slate-400">
+              Try switching filters or explore all production architectures.
+            </p>
+            <button
+              onClick={() => setSelectedFilter('All Systems')}
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-mono font-semibold rounded-lg bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:bg-primary dark:hover:bg-slate-200 transition-colors shadow-xs cursor-pointer"
+            >
+              <FiRefreshCw size={12} />
+              <span>Reset to All Systems</span>
+            </button>
+          </div>
+        ) : null}
 
         {/* Secondary Engineering Work */}
         {secondaryFiltered.length > 0 && (
@@ -322,7 +442,7 @@ export default function Projects() {
                 Supplementary enterprise systems deployed across Windows Services, Azure, and cloud storage.
               </p>
             </div>
-            <div className="grid md:grid-cols-2 gap-5">
+            <div className={`grid ${secondaryFiltered.length > 1 ? 'md:grid-cols-2' : 'max-w-2xl'} gap-5`}>
               {secondaryFiltered.map(project => (
                 <SecondaryCard key={project.id} project={project} />
               ))}

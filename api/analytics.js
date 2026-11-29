@@ -170,7 +170,9 @@ export default async function handler(req, res) {
       range: startDate,
     })
   } catch (err) {
-    console.error('[analytics]', err.message)
-    return res.status(500).json({ error: err.message || 'Failed to fetch analytics data' })
+    // Log complete diagnostic details server-side only
+    console.error('[analytics] API error:', err)
+    // Never leak upstream Google Cloud errors or stack traces to client
+    return res.status(500).json({ error: 'Analytics service temporarily unavailable.' })
   }
 }

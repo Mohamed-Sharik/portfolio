@@ -2,6 +2,10 @@
 
 Personal portfolio built with React (Vite), Tailwind CSS, and Framer Motion.
 
+**Live:** https://mohamedsharik.dev (or your Vercel URL)
+**Source:** https://github.com/Mohamed-Sharik/portfolio
+**Client project (Darul Quran) source:** https://github.com/Mohamed-Sharik/darulquranmpm-user-frontend
+
 ---
 
 ## Folder Structure
@@ -45,6 +49,12 @@ npm run dev
 
 # 3. Open in browser
 http://localhost:5173
+
+# 4. Run automated test suite
+npm test
+
+# 5. Run tests with coverage
+npm run test:coverage
 ```
 
 ---

@@ -1,12 +1,27 @@
 import crypto from 'crypto'
 import jwt from 'jsonwebtoken'
 
-// In-memory rate limiter (per serverless instance, resets on cold start)
-// Limits to 5 attempts per IP per 60s window
+/**
+ * In-Memory Rate Limiter
+ * -----------------------
+ * Architecture Tradeoff Note:
+ * This rate limiter isolates abuse per Vercel serverless lambda instance (5 attempts / 60s per IP).
+ * In distributed enterprise workloads with multi-region instances, this pattern is swapped
+ * for a shared low-latency Redis store (e.g. Upstash Redis) using atomic INCR + EXPIRE tokens.
+ * For this personal analytics gate, in-memory isolation avoids external network hops and costs.
+ */
 const attempts = new Map()
 
 function checkRateLimit(ip) {
   const now = Date.now()
+
+  // Periodic pruning of stale entries to prevent memory buildup on long-lived warm instances
+  if (attempts.size > 200) {
+    for (const [key, val] of attempts.entries()) {
+      if (now > val.resetAt) attempts.delete(key)
+    }
+  }
+
   const entry = attempts.get(ip) || { count: 0, resetAt: now + 60_000 }
   if (now > entry.resetAt) {
     entry.count = 0

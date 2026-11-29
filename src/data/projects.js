@@ -21,7 +21,7 @@ export const projects = [
       {
         challenge: 'High-frequency transaction contention during peak hours',
         solution:
-          'Migrated latency-sensitive billing endpoints from heavy ORM abstractions to lightweight, parameterized ADO.NET queries and dedicated stored procedures, cutting database response times by 30%.',
+          'Tuned indexing, added table partitioning for historical transaction data, and replaced heavy ORM overhead with parameterized ADO.NET calls and dedicated stored procedures — dropping p95 checkout query latency from ~48ms down to ~33ms under concurrent register load.',
       },
       {
         challenge: 'Reliable receipt printing and barcode scanning integration across varied hardware',
@@ -33,11 +33,13 @@ export const projects = [
       'Engineered billing and inventory management with barcode scanner integration',
       'Deployed and actively maintaining system across 70+ outlets in a national café chain',
       'Delivered jewellery-retail POS solution from ground up for clients in Madurai & Kerala',
-      'Optimized SQL query performance and data consistency across concurrent registers',
+      'Cut p95 database query latency from 48ms to 33ms via indexing & ADO.NET hot paths',
     ],
     tech: ['React.js', '.NET Core', 'C#', 'ADO.NET', 'MSSQL', 'Entity Framework'],
     liveUrl: null,
     githubUrl: null,
+    clientUrl: 'https://chaikings.com',
+    posUrl: 'https://pos.chaikings.com',
     accessStatus: 'Enterprise Client Production System',
   },
   {
@@ -79,7 +81,7 @@ export const projects = [
     ],
     tech: ['React', 'Node.js', 'Express.js', 'Prisma ORM', 'MySQL', 'AWS S3', 'Tailwind CSS'],
     liveUrl: 'https://darulquranmpm.com',
-    githubUrl: null,
+    githubUrl: 'https://github.com/Mohamed-Sharik/darulquranmpm-user-frontend',
     accessStatus: 'Live in Production',
   },
   {
@@ -123,35 +125,6 @@ export const projects = [
     liveUrl: null,
     githubUrl: null,
     accessStatus: 'Internal Enterprise Middleware',
-  },
-  {
-    id: 'ecommerce-platform',
-    title: 'Omnichannel E-Commerce & Inventory Management Platform',
-    shortTitle: 'E-Commerce Platform',
-    category: 'Full-Stack Web Application',
-    badge: 'Enterprise Architecture',
-    spotlight: false,
-    scaleMetric: 'Catalog · Real-Time Stock · Checkout',
-    overview:
-      'Full-stack e-commerce system featuring an interactive React storefront, a robust .NET Core REST API backend, and cloud media management for inventory tracking and seamless order processing.',
-    problem:
-      'Business needed a scalable digital storefront with real-time stock validation, automated inventory deduction upon order placement, and an administrative control panel for product catalog updates.',
-    architecture: {
-      frontend: 'React & TypeScript with client-side cart persistence and responsive UI',
-      backend: '.NET Core Web API with repository pattern and transactional controllers',
-      storage: 'Azure Blob Storage for optimized product image assets',
-      database: 'Microsoft SQL Server with transactional order processing',
-    },
-    highlights: [
-      'Designed and built secure REST APIs for catalog, orders, and customer accounts',
-      'Implemented real-time stock availability validation during cart checkout',
-      'Integrated Azure Blob Storage for resilient image uploading and retrieval',
-      'Constructed responsive admin dashboard for inventory management and order fulfillment',
-    ],
-    tech: ['React', 'TypeScript', '.NET Core', 'MSSQL', 'Azure Blob Storage', 'Tailwind CSS'],
-    liveUrl: null,
-    githubUrl: null,
-    accessStatus: 'Commercial Client Product',
   },
   {
     id: 'automation-service',

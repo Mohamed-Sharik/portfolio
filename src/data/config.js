@@ -12,7 +12,7 @@ export const siteConfig = {
   },
   metrics: [
     { label: 'Outlets in Production', value: '70+', detail: 'High-volume café & jewellery POS', accent: 'from-amber-500 to-orange-500' },
-    { label: 'Query Latency Cut', value: '30%', detail: 'ADO.NET hot-path optimization', accent: 'from-emerald-500 to-teal-500' },
+    { label: 'Query Latency Cut', value: '30%', detail: '48ms → 33ms p95 hot-path tuning', accent: 'from-emerald-500 to-teal-500' },
     { label: 'Vertical Slice Ownership', value: 'Full Stack', detail: 'React UI → .NET/Node API → SQL', accent: 'from-indigo-500 to-violet-500' },
     { label: 'Freelance Platform', value: 'Live in Prod', detail: 'Public site + secured admin CMS', accent: 'from-cyan-500 to-blue-500' },
   ],
@@ -29,6 +29,7 @@ export const siteConfig = {
       name: 'GitHub',
       url: 'https://github.com/Mohamed-Sharik',
       handle: 'Mohamed-Sharik',
+      portfolioRepo: 'https://github.com/Mohamed-Sharik/portfolio',
       brandColor: '#24292F',
       hoverClass: 'hover:bg-[#24292F] hover:text-white dark:hover:bg-white dark:hover:text-[#0F172A] hover:border-transparent hover:shadow-[0_4px_14px_rgba(0,0,0,0.25)]',
       textHover: 'hover:text-slate-900 dark:hover:text-white',

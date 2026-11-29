@@ -1,4 +1,4 @@
-import { FiLinkedin, FiMail, FiGithub, FiArrowUp } from 'react-icons/fi'
+import { FiLinkedin, FiMail, FiGithub, FiArrowUp, FiCode } from 'react-icons/fi'
 import { FaWhatsapp } from 'react-icons/fa'
 import { siteConfig } from '../data/config'
 import { trackOutboundLink, trackResumeDownload } from '../hooks/useAnalytics'
@@ -9,7 +9,7 @@ export default function Footer() {
   }
 
   return (
-    <footer className="py-12 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-surface-950 text-xs text-slate-500 dark:text-slate-400">
+    <footer className="py-12 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-surface-950 text-xs text-slate-600 dark:text-slate-400">
       <div className="container-max px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pb-6 border-b border-slate-200/70 dark:border-slate-850">
           <div className="flex flex-col items-center sm:items-start gap-1">
@@ -73,6 +73,20 @@ export default function Footer() {
               className="hover:text-primary dark:hover:text-primary-light transition-colors font-medium"
             >
               Download Resume
+            </a>
+            <span className="text-slate-300 dark:text-slate-700">·</span>
+            {/* Portfolio source code — proves this site itself is real, inspectable code */}
+            <a
+              href={siteConfig.socials.github.portfolioRepo}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackOutboundLink('Portfolio Source', siteConfig.socials.github.portfolioRepo)}
+              className="inline-flex items-center gap-1.5 hover:text-slate-900 dark:hover:text-white transition-colors font-medium group"
+              title="View this portfolio's source code on GitHub"
+            >
+              <FiCode size={12} className="text-primary dark:text-primary-light" />
+              <span>View Source</span>
+              <FiGithub size={12} className="opacity-60 group-hover:opacity-100 transition-opacity" />
             </a>
             <span className="text-slate-300 dark:text-slate-700">·</span>
             <span className="font-mono">

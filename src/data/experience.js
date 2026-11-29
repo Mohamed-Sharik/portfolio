@@ -15,7 +15,7 @@ export const experiences = [
       },
       {
         metric: '30% Latency Cut',
-        description: 'Optimized high-frequency REST APIs using ADO.NET and tuned MSSQL stored procedures.',
+        description: 'Reduced checkout p95 latency from 48ms to 33ms using ADO.NET and partitioned MSSQL stored procs.',
       },
       {
         metric: 'Cloud Integration',

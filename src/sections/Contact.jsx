@@ -15,28 +15,12 @@ import {
   FiArrowUpRight,
 } from 'react-icons/fi'
 import { FaWhatsapp } from 'react-icons/fa'
-import { trackContactFormSubmit, trackOutboundLink, trackFormStart } from '../hooks/useAnalytics'
+import { trackContactFormSubmit, trackOutboundLink, trackFormStart, resetFormStart } from '../hooks/useAnalytics'
+import { validate } from '../utils/validate'
 
 const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID
 const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
 const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
-const NAME_RE = /^[a-zA-Z\s'-]{2,50}$/
-
-function validate(form) {
-  const errors = {}
-  if (!form.name.trim()) errors.name = 'Full name is required.'
-  else if (!NAME_RE.test(form.name.trim())) errors.name = 'Please enter a valid name (2–50 characters).'
-
-  if (!form.email.trim()) errors.email = 'Email address is required.'
-  else if (!EMAIL_RE.test(form.email.trim())) errors.email = 'Please enter a valid email address.'
-
-  if (!form.message.trim()) errors.message = 'Project or opportunity details required.'
-  else if (form.message.trim().length < 10) errors.message = 'Message must be at least 10 characters.'
-
-  return errors
-}
 
 export default function Contact() {
   const formRef = useRef()
@@ -73,6 +57,7 @@ export default function Contact() {
     // Bot trap: if honeypot was filled out, act like success without sending
     if (honeypot) {
       setStatus('success')
+      resetFormStart()
       setForm({ name: '', email: '', message: '' })
       return
     }
@@ -81,11 +66,13 @@ export default function Contact() {
     try {
       await emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, formRef.current, EMAILJS_PUBLIC_KEY)
       trackContactFormSubmit()
+      resetFormStart()
       setStatus('success')
       setForm({ name: '', email: '', message: '' })
       setTouched({})
       setErrors({})
-    } catch {
+    } catch (err) {
+      console.error('[Contact] Message dispatch failed:', err)
       setStatus('error')
     }
   }

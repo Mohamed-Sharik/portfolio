@@ -139,6 +139,11 @@ export function trackContactFormSubmit() {
  * @param {string} formName
  */
 let formStartTracked = false
+
+export function resetFormStart() {
+  formStartTracked = false
+}
+
 export function trackFormStart(formName = 'Contact Form') {
   if (formStartTracked) return
   formStartTracked = true
