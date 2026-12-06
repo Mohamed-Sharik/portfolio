@@ -1,0 +1,297 @@
+/* ─────────────────────────────────────────────────────────────
+   Analytics "Mission Control" — design tokens + 3D primitives
+   Theme follows the site-wide `.dark` class on <html>.
+   ───────────────────────────────────────────────────────────── */
+.an {
+  --bg: #eef1f8;
+  --bg-2: #e3e8f3;
+  --card: rgba(255, 255, 255, 0.72);
+  --card-solid: #ffffff;
+  --card-b: rgba(15, 23, 42, 0.08);
+  --card-hi: rgba(255, 255, 255, 0.9);
+  --txt: #0b1220;
+  --txt-2: #334155;
+  --mut: #64748b;
+  --grid: rgba(15, 23, 42, 0.07);
+  --a1: #4f46e5; /* indigo */
+  --a2: #0891b2; /* cyan   */
+  --a3: #9333ea; /* violet */
+  --a4: #059669; /* emerald*/
+  --a5: #d97706; /* amber  */
+  --a6: #e11d48; /* rose   */
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 20px 40px -20px rgba(30, 41, 90, 0.25),
+    0 2px 6px rgba(15, 23, 42, 0.05);
+  --orb1: rgba(99, 102, 241, 0.28);
+  --orb2: rgba(34, 211, 238, 0.22);
+  --orb3: rgba(168, 85, 247, 0.18);
+  --face-top: 1;
+  --face-left: 0.78;
+  --face-right: 0.58;
+  color: var(--txt);
+  background: var(--bg);
+  min-height: 100vh;
+  position: relative;
+  isolation: isolate;
+  font-family: Inter, system-ui, sans-serif;
+}
+.dark .an {
+  --bg: #06070b;
+  --bg-2: #0b0d14;
+  --card: rgba(18, 21, 32, 0.62);
+  --card-solid: #0f121b;
+  --card-b: rgba(255, 255, 255, 0.07);
+  --card-hi: rgba(255, 255, 255, 0.08);
+  --txt: #f1f5f9;
+  --txt-2: #cbd5e1;
+  --mut: #8b95a7;
+  --grid: rgba(255, 255, 255, 0.06);
+  --a1: #818cf8;
+  --a2: #22d3ee;
+  --a3: #c084fc;
+  --a4: #34d399;
+  --a5: #fbbf24;
+  --a6: #fb7185;
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 30px 60px -30px rgba(0, 0, 0, 0.9),
+    0 2px 8px rgba(0, 0, 0, 0.4);
+  --orb1: rgba(99, 102, 241, 0.22);
+  --orb2: rgba(34, 211, 238, 0.12);
+  --orb3: rgba(168, 85, 247, 0.16);
+  --face-left: 0.72;
+  --face-right: 0.5;
+}
+
+/* ── Ambient background ── */
+.an-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: radial-gradient(1200px 600px at 50% -10%, var(--bg-2), var(--bg));
+}
+.an-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%);
+}
+.an-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  transform: translate3d(calc(var(--px, 0) * var(--k, 20px)), calc(var(--py, 0) * var(--k, 20px)), 0);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: an-drift 18s ease-in-out infinite alternate;
+}
+@keyframes an-drift {
+  to {
+    margin-top: 40px;
+    margin-left: -30px;
+  }
+}
+
+/* ── Glass card with 3D tilt + glare ── */
+.an-tilt {
+  transform-style: preserve-3d;
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s;
+  will-change: transform;
+}
+.an-tilt[data-active='true'] {
+  transition: transform 0.08s linear, box-shadow 0.35s;
+}
+.an-card {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--card-b);
+  border-radius: 22px;
+  backdrop-filter: blur(22px) saturate(1.4);
+  -webkit-backdrop-filter: blur(22px) saturate(1.4);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.an-card::before {
+  /* moving glare */
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), var(--card-hi), transparent 60%);
+}
+.an-card[data-active='true']::before {
+  opacity: 1;
+}
+.an-card::after {
+  /* gradient hairline border */
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(140deg, var(--card-hi), transparent 35%, transparent 65%, var(--card-hi));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.7;
+}
+.an-pop {
+  /* children that float above the card plane */
+  transform: translateZ(28px);
+}
+
+/* ── Typography helpers ── */
+.an-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--mut);
+}
+.an-num {
+  font-family: Syne, Inter, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+/* ── Skeleton shimmer ── */
+.an-skel {
+  border-radius: 12px;
+  background: linear-gradient(100deg, var(--card-b) 30%, var(--card-hi) 50%, var(--card-b) 70%);
+  background-size: 200% 100%;
+  animation: an-shimmer 1.4s linear infinite;
+}
+@keyframes an-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* ── Chart draw-in ── */
+.an-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: an-draw 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes an-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.an-fade {
+  opacity: 0;
+  animation: an-fade 0.9s 0.3s ease-out forwards;
+}
+@keyframes an-fade {
+  to {
+    opacity: 1;
+  }
+}
+
+/* ── Live pulse ── */
+.an-live {
+  position: relative;
+}
+.an-live::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 2px solid currentColor;
+  animation: an-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes an-ping {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.8;
+  }
+  80%,
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+/* ── Buttons ── */
+.an-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--txt-2);
+  background: var(--card);
+  border: 1px solid var(--card-b);
+  backdrop-filter: blur(12px);
+  transition: color 0.2s, border-color 0.2s, transform 0.2s, background 0.2s;
+  cursor: pointer;
+}
+.an-btn:hover {
+  color: var(--txt);
+  border-color: color-mix(in srgb, var(--a1) 50%, transparent);
+  transform: translateY(-1px);
+}
+.an-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+.an-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.an :focus-visible {
+  outline: 2px solid var(--a1);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+/* ── Kbd hint ── */
+.an-kbd {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 5px;
+  border: 1px solid var(--card-b);
+  color: var(--mut);
+  background: var(--card);
+}
+
+/* ── 3D disc (traffic sources) ── */
+.an-stage {
+  perspective: 900px;
+}
+.an-disc {
+  transform-style: preserve-3d;
+  transform: rotateX(var(--drx, 58deg)) rotateZ(var(--drz, -12deg));
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.an-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .an-orb,
+  .an-live::after,
+  .an-skel {
+    animation: none;
+  }
+  .an-draw {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .an-fade {
+    animation: none;
+    opacity: 1;
+  }
+  .an-tilt {
+    transform: none !important;
+  }
+}

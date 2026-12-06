@@ -85,7 +85,7 @@ function useSectionEngagement() {
 /**
  * Tracks resume download clicks.
  * Sends the official GA4 standard 'file_download' event schema
- * plus a legacy action alias for dashboard compatibility.
+ * 
  * @param {string} source - e.g. 'Hero Section', 'Navbar', 'Footer'
  */
 export function trackResumeDownload(source = 'Hero Section') {
@@ -97,12 +97,6 @@ export function trackResumeDownload(source = 'Hero Section') {
       link_url: '/resume.pdf',
       link_text: 'Resume',
       download_source: source,
-    })
-    // Legacy action alias for custom dashboard
-    ReactGA.event({
-      category: 'CTA',
-      action: 'Resume Download',
-      label: source,
     })
   } catch (err) {
     console.debug('[Analytics] trackResumeDownload failed', err)
@@ -121,12 +115,6 @@ export function trackContactFormSubmit() {
       value: 1,
       lead_source: 'Contact Form',
       method: 'EmailJS',
-    })
-    // Legacy action alias for custom dashboard
-    ReactGA.event({
-      category: 'CTA',
-      action: 'Contact Form Submitted',
-      label: 'Contact Section',
     })
   } catch (err) {
     console.debug('[Analytics] trackContactFormSubmit failed', err)
@@ -154,12 +142,6 @@ export function trackFormStart(formName = 'Contact Form') {
       form_id: 'contact-form',
       form_destination: 'EmailJS',
     })
-    // Legacy action alias
-    ReactGA.event({
-      category: 'Form',
-      action: 'Form Started',
-      label: formName,
-    })
   } catch (err) {
     console.debug('[Analytics] trackFormStart failed', err)
   }
@@ -179,12 +161,6 @@ export function trackProjectView(projectTitle, category) {
       item_id: projectTitle,
       item_name: projectTitle,
       item_category: category,
-    })
-    // Legacy action alias
-    ReactGA.event({
-      category: 'Projects',
-      action: 'View Case Study',
-      label: category ? `${projectTitle} (${category})` : projectTitle,
     })
   } catch (err) {
     console.debug('[Analytics] trackProjectView failed', err)
@@ -208,12 +184,6 @@ export function trackProjectLink(projectTitle, linkType, url) {
       project_name: projectTitle,
       destination_type: linkType,
     })
-    // Legacy action alias
-    ReactGA.event({
-      category: 'Projects',
-      action: `${linkType} Click`,
-      label: url ? `${projectTitle} - ${url}` : projectTitle,
-    })
   } catch (err) {
     console.debug('[Analytics] trackProjectLink failed', err)
   }
@@ -233,12 +203,6 @@ export function trackOutboundLink(label, destination = '') {
       link_id: label,
       link_url: destination || label,
     })
-    // Legacy action alias
-    ReactGA.event({
-      category: 'Outbound Link',
-      action: 'Click',
-      label: destination ? `${label} (${destination})` : label,
-    })
   } catch (err) {
     console.debug('[Analytics] trackOutboundLink failed', err)
   }
@@ -253,11 +217,6 @@ export function trackThemeChange(theme) {
     ReactGA.event('theme_toggle', {
       theme_mode: theme,
     })
-    ReactGA.event({
-      category: 'Preference',
-      action: 'Theme Toggle',
-      label: theme,
-    })
   } catch (err) {
     console.debug('[Analytics] trackThemeChange failed', err)
   }
@@ -271,11 +230,6 @@ export function trackNavClick(sectionId) {
   try {
     ReactGA.event('navigation_click', {
       destination_section: sectionId,
-    })
-    ReactGA.event({
-      category: 'Navigation',
-      action: 'Nav Click',
-      label: sectionId,
     })
   } catch (err) {
     console.debug('[Analytics] trackNavClick failed', err)
